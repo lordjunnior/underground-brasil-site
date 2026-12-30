@@ -6,18 +6,16 @@
       id: "vectra",
       brand: "chevrolet",
       brandLabel: "CHEVROLET",
+      shortName: "VECTRA B",
       model: "VECTRA B 2.2 16V",
-      heroTitle: "VECTRA B",
-      heroImg: "assets/cars/hero_vectra.webp",
-      heroMode: "topdown",
       cardImg: "assets/cars/card_vectra.webp",
-      subtitle: "A Lenda das Noites de Serra Negra",
-      desc: "Suspensão articulada, rodas BBS e equilíbrio cirúrgico na reta do Posto Aurora. Um dos ícones de 2002 na Rua das Oficinas.",
+      headline: ["FEITO PARA", "AS RUAS.", "NASCIDO EM", "SERRA NEGRA."],
+      desc: "Suspensão articulada, rodas BBS e equilíbrio cirúrgico na reta do Posto Aurora. Carros nacionais de 2002 com física real em Godot 4.7.",
       drive: "FWD",
       driveLabel: "DIANTEIRA FWD",
       engine: "MOTOR 2.2 16V",
       torque: "203 N·m",
-      rpm: "6.500 RPM",
+      rpm: "6.500",
       mass: "1.335 KG",
       kit: "STAGE TURBO",
       tags: ["street", "turbo"],
@@ -27,18 +25,16 @@
       id: "gol",
       brand: "volkswagen",
       brandLabel: "VOLKSWAGEN",
+      shortName: "GOL GTi G2",
       model: "GOL GTi G2 AP 1.8",
-      heroTitle: "GOL GTi G2",
-      heroImg: "assets/cars/hero_gol.webp",
-      heroMode: "topdown",
       cardImg: "assets/cars/card_gol.webp",
-      subtitle: "Leve, Ágil e Pronto para Receber Caracol",
-      desc: "Apenas 1.000 kg no asfalto úmido. O seu primeiro carro na campanha começa na Oficina do Davi e vira terror nas arrancadas.",
+      headline: ["LEVE NO PESO.", "BRUTAL NO", "CARACOL.", "CLÁSSICO AP."],
+      desc: "Apenas 1.000 kg no asfalto úmido. O seu primeiro carro na campanha começa na Oficina do Davi e vira terror nas arrancadas de 800 m.",
       drive: "FWD",
       driveLabel: "DIANTEIRA FWD",
       engine: "MOTOR AP 1.8",
       torque: "160+ N·m",
-      rpm: "6.800 RPM",
+      rpm: "6.800",
       mass: "1.000 KG",
       kit: "AP TURBO BOV",
       tags: ["street", "turbo"],
@@ -48,18 +44,16 @@
       id: "marea",
       brand: "fiat",
       brandLabel: "FIAT",
+      shortName: "MAREA TURBO",
       model: "MAREA TURBO 2.0 20V",
-      heroTitle: "MAREA TURBO",
-      heroImg: "assets/cars/card_marea.webp",
-      heroMode: "studio",
       cardImg: "assets/cars/card_marea.webp",
-      subtitle: "Cinco Cilindros e Fama de Reta",
+      headline: ["CINCO", "CILINDROS.", "RESPEITO NA", "RETA FINAL."],
       desc: "A perua sleeper do Nando cresce no final dos 800 metros com o famoso 2.0 20V turbo de cinco cilindros girando até 7.000 RPM.",
       drive: "FWD",
       driveLabel: "DIANTEIRA FWD",
       engine: "2.0 20V TURBO",
       torque: "192+ N·m",
-      rpm: "7.000 RPM",
+      rpm: "7.000",
       mass: "1.310 KG",
       kit: "ARRANCADA",
       tags: ["turbo"],
@@ -69,20 +63,18 @@
       id: "omega",
       brand: "chevrolet",
       brandLabel: "CHEVROLET",
+      shortName: "OMEGA 4.1",
       model: "OMEGA CD 4.1",
-      heroTitle: "OMEGA 4.1",
-      heroImg: "assets/cars/card_omega.webp",
-      heroMode: "studio",
       cardImg: "assets/cars/card_omega.webp",
-      subtitle: "Tração Traseira e 285 N·m de Seis em Linha",
-      desc: "O carro do Baiano arranca forte e sai de traseira com autoridade. O único tração traseira da frota principal de Serra Negra.",
+      headline: ["SEIS EM LINHA.", "TRAÇÃO", "TRASEIRA.", "SEM PERDÃO."],
+      desc: "O carro do Baiano arranca forte com 285 N·m de torque em baixa e diferencial blocante. O único tração traseira da frota principal.",
       drive: "RWD",
       driveLabel: "TRASEIRA RWD",
       engine: "4.1 SEIS EM LINHA",
       torque: "285 N·m",
-      rpm: "5.800 RPM",
+      rpm: "5.800",
       mass: "1.440 KG",
-      kit: "BLOCANTE + TURBO",
+      kit: "BLOCANTE",
       tags: ["street"],
       lore: "Conhecido nas ruas como o executivo brutal, o Omega CD 4.1 combina distribuição de peso equilibrada, diferencial blocante e 285 N·m de torque em baixa para largadas pesadas."
     },
@@ -90,20 +82,18 @@
       id: "astra",
       brand: "chevrolet",
       brandLabel: "CHEVROLET",
+      shortName: "ASTRA 2.0",
       model: "ASTRA G 2.0 16V",
-      heroTitle: "ASTRA 2.0",
-      heroImg: "assets/cars/card_astra.webp",
-      heroMode: "studio",
       cardImg: "assets/cars/card_astra.webp",
-      subtitle: "O Rival Agressivo da Reta do Posto Aurora",
-      desc: "O hatch 2.0 16V que o Rato usa para fechar espaço na pista. Suspensão articulada, acerto firme e resposta imediata de turbo.",
+      headline: ["FECHANDO O", "ESPAÇO.", "O RIVAL DO", "POSTO AURORA."],
+      desc: "O hatch 2.0 16V que o Rato usa nas arrancadas. Suspensão articulada, relação curta e resposta imediata no turbo.",
       drive: "FWD",
       driveLabel: "DIANTEIRA FWD",
       engine: "MOTOR 2.0 16V",
       torque: "188 N·m",
-      rpm: "6.500 RPM",
+      rpm: "6.500",
       mass: "1.190 KG",
-      kit: "TURBO DO RATO",
+      kit: "TURBO RATO",
       tags: ["street", "turbo"],
       lore: "Com 1.190 kg, relação de marchas curta e suspensão totalmente articulada no padrão do Vectra, o Astra G 2.0 16V é o carro de referência nas disputas lado a lado contra o Rato."
     },
@@ -111,18 +101,16 @@
       id: "civic",
       brand: "honda",
       brandLabel: "HONDA",
+      shortName: "CIVIC 1.6",
       model: "CIVIC EX 1.6 16V",
-      heroTitle: "CIVIC 1.6",
-      heroImg: "assets/cars/card_civic.webp",
-      heroMode: "studio",
       cardImg: "assets/cars/card_civic.webp",
-      subtitle: "Giro Alto, Leveza e Precisão nas Trocas",
-      desc: "O sedan japonês do Tico gira até 7.200 RPM com baixíssima inércia de motor e 1.120 kg — feito para trocar marcha no limite.",
+      headline: ["GIRO ALTO.", "PRECISÃO", "EM CADA", "MARCHA."],
+      desc: "O sedan japonês do Tico gira até 7.200 RPM com baixíssima inércia de motor e 1.120 kg — feito para quem domina Q e E no limite.",
       drive: "FWD",
       driveLabel: "DIANTEIRA FWD",
       engine: "1.6 16V VTEC",
       torque: "146 N·m",
-      rpm: "7.200 RPM",
+      rpm: "7.200",
       mass: "1.120 KG",
       kit: "TURBO ALTA",
       tags: ["street", "turbo"],
@@ -134,48 +122,57 @@
   let activeBrand = "all";
   let activeDrive = "all";
   let activeTag = "all";
-  let wheelLock = false;
   let modalCarId = null;
+  let autoTimer = null;
+  let heroHovered = false;
 
   const navbar = document.getElementById("navbar");
-  const heroFrame = document.getElementById("hero-frame");
-  const heroGlow = document.getElementById("hero-glow");
-  const heroTitle = document.getElementById("hero-car-title");
-  const heroImg = document.getElementById("hero-car-img");
-  const heroSubtitle = document.getElementById("hero-subtitle");
+  const heroSection = document.getElementById("showroom");
+  const heroBgLayer = document.getElementById("hero-bg-layer");
+  const heroCursorLight = document.getElementById("hero-cursor-light");
+  const heroTextLayer = document.getElementById("hero-parallax-text");
+  const heroCarLayer = document.getElementById("hero-parallax-car");
+
+  const heroBrandLine = document.getElementById("hero-brand-line");
+  const heroHeadline = document.getElementById("hero-headline");
   const heroDesc = document.getElementById("hero-desc");
-  const heroParallaxTitle = document.getElementById("hero-parallax-title");
-  const heroParallaxCar = document.getElementById("hero-parallax-car");
+  const heroImg = document.getElementById("hero-car-img");
+  const modelBtnsWrap = document.getElementById("hero-model-buttons");
 
   const specDrive = document.getElementById("spec-drive");
+  const specDriveSub = document.getElementById("spec-drive-sub");
   const specTorque = document.getElementById("spec-torque");
   const specEngine = document.getElementById("spec-engine");
   const specRpm = document.getElementById("spec-rpm");
   const specMass = document.getElementById("spec-mass");
   const specKit = document.getElementById("spec-kit");
-
-  const dotsLeft = document.getElementById("rail-dots-left");
-  const dotsRight = document.getElementById("rail-dots-right");
   const fleetGrid = document.getElementById("fleet-grid");
 
-  function renderDots() {
-    dotsLeft.innerHTML = "";
-    dotsRight.innerHTML = "";
+  // ==================== MODEL SWITCHER + AUTO SHOWCASE ====================
+  function renderModelButtons() {
+    modelBtnsWrap.innerHTML = "";
     CARS.forEach((car, idx) => {
       const btn = document.createElement("button");
       btn.type = "button";
-      btn.className = "rail-dot" + (idx === heroIndex ? " is-active" : "");
+      btn.className = "model-chip" + (idx === heroIndex ? " is-active" : "");
       btn.setAttribute("role", "tab");
       btn.setAttribute("aria-selected", String(idx === heroIndex));
-      btn.setAttribute("aria-label", `Selecionar ${car.model}`);
-      btn.title = car.model;
+      btn.innerHTML = `${String(idx + 1).padStart(2, "0")} ${car.shortName}<span class="chip-progress"></span>`;
       btn.addEventListener("click", () => selectHeroCar(idx));
-      dotsLeft.appendChild(btn);
-
-      const dotR = document.createElement("span");
-      dotR.className = "rail-dot" + (idx === heroIndex ? " is-active" : "");
-      dotsRight.appendChild(dotR);
+      modelBtnsWrap.appendChild(btn);
     });
+  }
+
+  function resetAutoCycle() {
+    if (autoTimer) window.clearInterval(autoTimer);
+    autoTimer = window.setInterval(() => {
+      const modalOpen = !document.getElementById("game-modal").hidden ||
+        !document.getElementById("car-modal").hidden ||
+        !document.getElementById("lightbox-modal").hidden;
+      if (!heroHovered && !modalOpen && window.scrollY < 500) {
+        selectHeroCar(heroIndex + 1);
+      }
+    }, 6000);
   }
 
   function selectHeroCar(index, instant = false) {
@@ -183,98 +180,94 @@
     const car = CARS[heroIndex];
 
     const applyData = () => {
-      heroTitle.textContent = car.heroTitle;
-      heroSubtitle.textContent = car.subtitle;
+      heroBrandLine.textContent = `${car.brandLabel} · ${car.model}`;
+      heroHeadline.innerHTML = `${car.headline[0]}<br><em>${car.headline[1]}</em><br>${car.headline[2]}<br><em>${car.headline[3]}</em>`;
       heroDesc.textContent = car.desc;
 
-      heroImg.src = car.heroImg;
-      heroImg.alt = `${car.brandLabel} ${car.model} em estúdio`;
-      heroImg.classList.toggle("is-topdown", car.heroMode === "topdown");
-      heroImg.classList.toggle("is-studio", car.heroMode !== "topdown");
+      heroImg.src = car.cardImg;
+      heroImg.alt = `${car.brandLabel} ${car.model}`;
 
-      specDrive.textContent = car.driveLabel;
+      specDrive.textContent = car.drive;
+      specDriveSub.textContent = car.drive === "RWD" ? "TRAÇÃO TRASEIRA" : "TRAÇÃO DIANTEIRA";
       specTorque.textContent = car.torque;
       specEngine.textContent = car.engine;
       specRpm.textContent = car.rpm;
       specMass.textContent = car.mass;
       specKit.textContent = car.kit;
 
-      renderDots();
+      renderModelButtons();
     };
 
     if (instant) {
       applyData();
+      resetAutoCycle();
       return;
     }
 
     heroImg.classList.add("is-switching");
-    heroTitle.classList.add("is-switching");
     window.setTimeout(() => {
       applyData();
-      requestAnimationFrame(() => {
-        heroImg.classList.remove("is-switching");
-        heroTitle.classList.remove("is-switching");
-      });
+      requestAnimationFrame(() => heroImg.classList.remove("is-switching"));
     }, 170);
+    resetAutoCycle();
   }
 
   document.getElementById("hero-prev").addEventListener("click", () => selectHeroCar(heroIndex - 1));
   document.getElementById("hero-next").addEventListener("click", () => selectHeroCar(heroIndex + 1));
 
-  document.querySelectorAll(".arc-cell").forEach((el) => {
-    el.addEventListener("click", () => {
-      document.querySelectorAll(".arc-cell").forEach((d) => d.classList.remove("is-active"));
-      el.classList.add("is-active");
-    });
-  });
+  // Pause auto-cycle timer cleanly while user hovers buttons
+  const switcherEl = document.querySelector(".hero-switcher");
+  switcherEl.addEventListener("pointerenter", () => { heroHovered = true; heroSection.classList.add("is-paused"); });
+  switcherEl.addEventListener("pointerleave", () => { heroHovered = false; heroSection.classList.remove("is-paused"); });
 
-  // Mouse & Scroll Parallax
+  // ==================== SMOOTH 60FPS MOUSE + SCROLL 3D PARALLAX ====================
   const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let targetX = 0, targetY = 0;
+  let curX = 0, curY = 0;
+  let curScroll = 0;
+
   if (!prefersReduced) {
-    heroFrame.addEventListener("pointermove", (e) => {
-      const rect = heroFrame.getBoundingClientRect();
-      const nx = (e.clientX - rect.left) / rect.width - 0.5;
-      const ny = (e.clientY - rect.top) / rect.height - 0.5;
-      heroParallaxCar.style.transform = `translate3d(${nx * -18}px, ${ny * -10}px, 0)`;
-      heroParallaxTitle.style.transform = `translate3d(${nx * 14}px, ${ny * 8}px, 0)`;
-      heroGlow.style.transform = `translate3d(${nx * 28}px, ${ny * 14}px, 0)`;
+    heroSection.addEventListener("pointermove", (e) => {
+      const rect = heroSection.getBoundingClientRect();
+      const px = (e.clientX - rect.left) / rect.width;
+      const py = (e.clientY - rect.top) / rect.height;
+      targetX = (px - 0.5) * 2; // -1 .. 1
+      targetY = (py - 0.5) * 2;
+      heroCursorLight.style.background = `radial-gradient(640px circle at ${(px * 100).toFixed(1)}% ${(py * 100).toFixed(1)}%, rgba(228, 163, 83, 0.28), transparent 64%)`;
     });
 
-    heroFrame.addEventListener("pointerleave", () => {
-      heroParallaxCar.style.transform = "";
-      heroParallaxTitle.style.transform = "";
-      heroGlow.style.transform = "";
+    heroSection.addEventListener("pointerleave", () => {
+      targetX = 0;
+      targetY = 0;
     });
 
-    window.addEventListener("scroll", () => {
-      const y = window.scrollY;
-      navbar.classList.toggle("is-scrolled", y > 28);
-      if (y < 850) {
-        heroParallaxTitle.style.transform = `translate3d(0, ${y * 0.14}px, 0)`;
-        heroParallaxCar.style.transform = `translate3d(0, ${y * 0.06}px, 0)`;
-      }
-    }, { passive: true });
-  } else {
-    window.addEventListener("scroll", () => {
-      navbar.classList.toggle("is-scrolled", window.scrollY > 28);
-    }, { passive: true });
+    function animateParallax() {
+      curX += (targetX - curX) * 0.085;
+      curY += (targetY - curY) * 0.085;
+      const sy = window.scrollY;
+      curScroll += (sy - curScroll) * 0.14;
+
+      const sClamp = Math.min(curScroll, 900);
+      // Background street moves opposite to mouse + slow scroll zoom/drift
+      heroBgLayer.style.transform = `translate3d(${(-curX * 22).toFixed(1)}px, ${(-curY * 14 + sClamp * 0.22).toFixed(1)}px, 0) scale(${(1.06 + sClamp * 0.00018).toFixed(4)})`;
+      // Foreground 4K car shifts strongly with subtle 3D perspective tilt + scroll glide
+      heroCarLayer.style.transform = `translate3d(${(curX * 32).toFixed(1)}px, ${(curY * 16 + sClamp * 0.08).toFixed(1)}px, 0) rotateY(${(curX * -5.5).toFixed(2)}deg) rotateX(${(curY * 3.2).toFixed(2)}deg) scale(${(1 + sClamp * 0.0001).toFixed(4)})`;
+      // Left headline floats independently
+      heroTextLayer.style.transform = `translate3d(${(-curX * 10).toFixed(1)}px, ${(-curY * 8 + sClamp * 0.12).toFixed(1)}px, 0)`;
+
+      requestAnimationFrame(animateParallax);
+    }
+    requestAnimationFrame(animateParallax);
   }
 
-  // Smart horizontal wheel / Shift+wheel selector on Hero
-  heroFrame.addEventListener("wheel", (e) => {
-    const horizontal = Math.abs(e.deltaX) > Math.abs(e.deltaY) && Math.abs(e.deltaX) > 12;
-    if (!horizontal && !e.shiftKey) return;
-    e.preventDefault();
-    if (wheelLock) return;
-    wheelLock = true;
-    const dir = (horizontal ? e.deltaX : e.deltaY) > 0 ? 1 : -1;
-    selectHeroCar(heroIndex + dir);
-    window.setTimeout(() => { wheelLock = false; }, 360);
-  }, { passive: false });
+  window.addEventListener("scroll", () => {
+    navbar.classList.toggle("is-scrolled", window.scrollY > 24);
+  }, { passive: true });
 
+  // Swipe support on mobile
   let touchX = 0;
-  heroFrame.addEventListener("touchstart", (e) => { touchX = e.touches[0].clientX; }, { passive: true });
-  heroFrame.addEventListener("touchend", (e) => {
+  heroSection.addEventListener("touchstart", (e) => { touchX = e.touches[0].clientX; }, { passive: true });
+  heroSection.addEventListener("touchend", (e) => {
     const dx = e.changedTouches[0].clientX - touchX;
     if (Math.abs(dx) > 48) selectHeroCar(heroIndex + (dx < 0 ? 1 : -1));
   }, { passive: true });
@@ -307,7 +300,7 @@
       fleetGrid.innerHTML = `
         <div style="grid-column:1/-1;padding:2.6rem;text-align:center;border:1px solid rgba(228,163,83,.35);background:rgba(16,20,28,.8);border-radius:12px;">
           <p style="margin:0 0 1rem;color:#c8d0d8;">O <strong>Mitsubishi Eclipse GSX 1995 (AWD)</strong> é a lenda secreta desbloqueável durante a campanha de Serra Negra.</p>
-          <button type="button" class="hero-btn-dl" id="reset-fleet-btn">VER TODOS OS 6 CARROS</button>
+          <button type="button" class="hero-btn-outline" id="reset-fleet-btn">VER TODOS OS 6 CARROS</button>
         </div>`;
       const rb = document.getElementById("reset-fleet-btn");
       if (rb) rb.addEventListener("click", () => { activeBrand = "all"; activeDrive = "all"; activeTag = "all"; syncFilters(); renderFleet(); });
@@ -325,7 +318,7 @@
           <ul class="showroom-specs">
             <li><strong>Motor:</strong> ${car.engine} · ${car.torque}</li>
             <li><strong>Tração:</strong> ${car.driveLabel}</li>
-            <li><strong>Peso / Corte:</strong> ${car.mass} · ${car.rpm}</li>
+            <li><strong>Peso / Corte:</strong> ${car.mass} · ${car.rpm} RPM</li>
           </ul>
           <button type="button" class="showroom-btn" data-open-car="${car.id}">EXPLORAR CARRO</button>
         </div>
@@ -459,7 +452,7 @@
     document.getElementById("modal-specs-grid").innerHTML = `
       <div class="modal-spec-box"><span>TRAÇÃO</span><strong>${car.driveLabel}</strong></div>
       <div class="modal-spec-box"><span>MOTOR &amp; TORQUE</span><strong>${car.engine} · ${car.torque}</strong></div>
-      <div class="modal-spec-box"><span>CORTE DE GIRO</span><strong>${car.rpm}</strong></div>
+      <div class="modal-spec-box"><span>CORTE DE GIRO</span><strong>${car.rpm} RPM</strong></div>
       <div class="modal-spec-box"><span>PESO / OFICINA</span><strong>${car.mass} · ${car.kit}</strong></div>
     `;
     carModal.hidden = false;
