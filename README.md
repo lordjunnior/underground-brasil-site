@@ -1,5 +1,11 @@
-# Página do UNDERGROUND BRASIL
+# UNDERGROUND BRASIL — Lendas do Asfalto (Site Oficial)
 
-Fonte da página pública, separada do código Godot. `assets/capa.jpg` é uma imagem de direção de arte fornecida pelo usuário; as outras imagens em `assets/` são capturas reais do projeto. Publique o conteúdo desta pasta no repositório público `lordjunnior/underground-brasil-site` pela fonte GitHub Pages `main /`.
+Página oficial do jogo **UNDERGROUND BRASIL: Lendas do Asfalto**, publicada no GitHub Pages (`main /`).
 
-A página apresenta a build em desenvolvimento. Não adicionar link de download até existir uma distribuição pública testada.
+## O que tem nesta build do site
+
+- **Showroom Interativo (Hero com Parallax + Dial 01–05):** seletor inteligente com fotos de estúdio em alta definição dos carros do jogo (Vectra B, Gol GTi G2, Marea Turbo, Omega 4.1, Astra G e Civic EX) e especificações reais das fichas `.tres`.
+- **Filtro por Montadora & Tração:** Chevrolet, Volkswagen, Fiat, Honda, Mitsubishi (Lenda do Eclipse Verde / Sombra Negra) e filtro por tração (`FWD`, `RWD`, `AWD`).
+- **Jogo jogável direto no navegador (`/jogar/`):** build Web (HTML5 / WebGL2, single-threaded) exportada no **Godot 4.7.2** com o modo **Racha no Posto Aurora**.
+- **Download para Windows (`v0.13.0`):** build completa em Forward+ hospedada nas [Releases](https://github.com/lordjunnior/underground-brasil-site/releases/latest).
+- **Galeria otimizada em WebP + Lightbox + Vídeo de Gameplay real.**

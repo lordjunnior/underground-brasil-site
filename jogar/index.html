@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0">
+		<title>UNDERGROUND BRASIL — Jogar no Navegador</title>
+		<style>
+html, body, #canvas {
+	margin: 0;
+	padding: 0;
+	border: 0;
+	width: 100%;
+	height: 100%;
+}
+
+body {
+	color: #edf0ec;
+	background: #0b111b;
+	font-family: "Segoe UI", system-ui, sans-serif;
+	overflow: hidden;
+	touch-action: none;
+}
+
+#canvas { display: block; }
+#canvas:focus { outline: none; }
+
+#status {
+	position: absolute;
+	inset: 0;
+	background: radial-gradient(ellipse 65% 55% at 50% 42%, rgba(228, 163, 83, 0.22), #0b111b 75%);
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	align-items: center;
+	gap: 1.1rem;
+	padding: 2rem;
+	text-align: center;
+	visibility: hidden;
+}
+
+.ub-logo {
+	width: min(360px, 76vw);
+	height: auto;
+	filter: drop-shadow(0 8px 28px rgba(0, 0, 0, 0.65));
+}
+
+.ub-sub {
+	font: 700 0.78rem Consolas, monospace;
+	letter-spacing: 0.16em;
+	color: #98a6b2;
+	text-transform: uppercase;
+}
+
+.ub-bar-wrap {
+	width: min(440px, 82vw);
+	height: 8px;
+	background: rgba(237, 240, 236, 0.12);
+	border-radius: 999px;
+	overflow: hidden;
+	border: 1px solid rgba(228, 163, 83, 0.35);
+}
+
+#ub-bar-fill {
+	width: 0%;
+	height: 100%;
+	background: linear-gradient(90deg, #c97f2d, #ffbe6b);
+	box-shadow: 0 0 18px rgba(228, 163, 83, 0.7);
+	transition: width 0.15s linear;
+}
+
+#ub-pct {
+	font: 700 0.82rem Consolas, monospace;
+	letter-spacing: 0.12em;
+	color: #e4a353;
+}
+
+#status-notice {
+	display: none;
+	max-width: 540px;
+	background: rgba(91, 35, 43, 0.85);
+	border-radius: 8px;
+	border: 1px solid #d45d6d;
+	color: #f4e6e8;
+	line-height: 1.45;
+	padding: 1rem 1.25rem;
+	font-size: 0.9rem;
+}
+		</style>
+		<link id="-gd-engine-icon" rel="icon" type="image/png" href="index.icon.png" />
+		<link rel="apple-touch-icon" href="index.apple-touch-icon.png"/>
+	</head>
+	<body>
+		<canvas id="canvas">Seu navegador não suporta canvas WebGL2.</canvas>
+		<noscript>Ative o JavaScript para jogar Underground Brasil.</noscript>
+
+		<div id="status">
+			<img class="ub-logo" src="../assets/logo.webp" alt="Underground Brasil: Lendas do Asfalto">
+			<div class="ub-sub">CARREGANDO RACHA NO POSTO AURORA · SERRA NEGRA 2002</div>
+			<div class="ub-bar-wrap"><div id="ub-bar-fill"></div></div>
+			<div id="ub-pct">INICIALIZANDO MOTOR GODOT 4.7...</div>
+			<div id="status-notice"></div>
+		</div>
+
+		<script src="index.js"></script>
+		<script>
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":75371316,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_THREADS_ENABLED = false;
+const engine = new Engine(GODOT_CONFIG);
+
+(function () {
+	const statusOverlay = document.getElementById('status');
+	const barFill = document.getElementById('ub-bar-fill');
+	const pctLabel = document.getElementById('ub-pct');
+	const statusNotice = document.getElementById('status-notice');
+
+	let initializing = true;
+	let statusMode = '';
+
+	function setStatusMode(mode) {
+		if (statusMode === mode || !initializing) return;
+		if (mode === 'hidden') {
+			statusOverlay.remove();
+			initializing = false;
+			return;
+		}
+		statusOverlay.style.visibility = 'visible';
+		statusNotice.style.display = mode === 'notice' ? 'block' : 'none';
+		statusMode = mode;
+	}
+
+	function displayFailureNotice(err) {
+		console.error(err);
+		statusNotice.textContent = err instanceof Error ? err.message : (typeof err === 'string' ? err : 'Erro ao iniciar o jogo no navegador.');
+		setStatusMode('notice');
+		initializing = false;
+	}
+
+	const missing = Engine.getMissingFeatures({ threads: GODOT_THREADS_ENABLED });
+	if (missing.length !== 0) {
+		displayFailureNotice('Recursos ausentes no navegador para rodar o jogo:\n' + missing.join(', '));
+	} else {
+		setStatusMode('progress');
+		engine.startGame({
+			'onProgress': function (current, total) {
+				if (current > 0 && total > 0) {
+					const pct = Math.min(100, Math.round((current / total) * 100));
+					barFill.style.width = pct + '%';
+					const curMB = (current / (1024 * 1024)).toFixed(1);
+					const totMB = (total / (1024 * 1024)).toFixed(1);
+					pctLabel.textContent = pct >= 100 ? 'PREPARANDO PISTA E MOTORES...' : `${pct}%  (${curMB} / ${totMB} MB)`;
+				} else {
+					pctLabel.textContent = 'CARREGANDO...';
+				}
+			},
+		}).then(() => {
+			setStatusMode('hidden');
+		}, displayFailureNotice);
+	}
+}());
+		</script>
+	</body>
+</html>
