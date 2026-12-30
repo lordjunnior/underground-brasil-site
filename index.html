@@ -3,451 +3,464 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0b111b">
-  <meta name="description" content="UNDERGROUND BRASIL: Lendas do Asfalto. Corridas noturnas, oficina do Davi, carros nacionais dos anos 90 e 2000 e histórias de rua em Serra Negra, 2002. Jogue no navegador ou baixe para Windows.">
+  <meta name="theme-color" content="#0d0f12">
+  <meta name="description" content="UNDERGROUND BRASIL: Lendas do Asfalto. Corridas noturnas em Serra Negra, 2002. Escolha seu carro, jogue direto no navegador ou baixe a versão completa para Windows.">
   <meta property="og:title" content="UNDERGROUND BRASIL — Lendas do Asfalto">
-  <meta property="og:description" content="Serra Negra, 2002. A rua conhece seu nome. Jogue o Racha no Posto Aurora direto no navegador ou baixe a versão completa para Windows.">
+  <meta property="og:description" content="Serra Negra, 2002. Jogue o Racha no Posto Aurora direto no navegador ou baixe a versão completa para Windows.">
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://lordjunnior.github.io/underground-brasil-site/assets/capa.jpg">
   <title>UNDERGROUND BRASIL — Lendas do Asfalto</title>
   <link rel="icon" href="assets/icone.png" type="image/png">
-  <link rel="preload" as="image" href="assets/logo.webp">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,500;0,600;0,700;1,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Orbitron:wght@700;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Orbitron:wght@600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="assets/logo.webp">
   <link rel="preload" as="image" href="assets/cars/hero_vectra.webp">
   <link rel="stylesheet" href="site.css">
 </head>
 <body id="topo">
   <a class="skip" href="#conteudo">Ir para o conteúdo</a>
 
-  <!-- TOP NAVIGATION -->
-  <header class="nav-bar" id="navbar">
-    <div class="nav-inner">
+  <!-- FLOATING TOP NAVBAR (EXACT REFERENCE STRUCTURE) -->
+  <header class="topbar" id="navbar">
+    <div class="topbar-inner">
       <a class="brand" href="#topo" aria-label="Underground Brasil, início">
-        <img class="brand-logo-img" src="assets/logo.webp" width="640" height="225" alt="Underground Brasil: Lendas do Asfalto">
+        <img class="brand-logo" src="assets/logo.webp" width="640" height="225" alt="Underground Brasil: Lendas do Asfalto">
       </a>
 
-      <nav class="nav-links" aria-label="Navegação principal">
+      <nav class="topbar-nav" aria-label="Navegação principal">
         <a href="#showroom">SHOWROOM</a>
         <a href="#montadoras">MONTADORAS</a>
-        <a href="#frota">FROTA</a>
-        <a href="#jogar">GAMEPLAY</a>
-        <a href="#historia">SERRA NEGRA</a>
+        <a href="#frota">CARROS</a>
+        <a href="#jogar">JOGAR</a>
       </nav>
 
-      <div class="nav-actions">
-        <span class="build-pill" title="Versão atual no Godot 4.7.2">v0.13.0</span>
-        <button type="button" class="btn-play-nav" data-launch-web>
-          <span class="play-dot" aria-hidden="true"></span>
-          JOGAR
+      <div class="topbar-right">
+        <button type="button" class="nav-play-btn" data-launch-web>
+          <svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+          JOGAR AGORA
         </button>
+        <a class="nav-dl-icon" href="https://github.com/lordjunnior/underground-brasil-site/releases/tag/v0.13.0" target="_blank" rel="noopener" aria-label="Baixar para Windows v0.13.0" title="Baixar para Windows v0.13.0">
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2"/></svg>
+        </a>
       </div>
     </div>
   </header>
 
   <main id="conteudo">
-    <!-- SECTION 1: HERO SHOWROOM + SMART CAR SELECTOR + CURVED RADIAL DIAL -->
+    <!-- ==================== BAND 1: FULL-BLEED LUMINOUS HERO + TRUE CURVED SEMICIRCULAR DIAL ==================== -->
     <section id="showroom" class="hero" aria-labelledby="hero-car-title">
-      <div class="hero-ambient" aria-hidden="true">
-        <div class="hero-glow" id="hero-glow"></div>
-        <div class="hero-vignette"></div>
-        <div class="hero-grid-lines"></div>
+      <!-- Rich full-bleed Sodium-Amber studio glow (exact reference atmosphere in UB palette) -->
+      <div class="hero-backdrop" aria-hidden="true">
+        <div class="hero-spotlight" id="hero-glow"></div>
+        <div class="hero-top-flare"></div>
       </div>
 
-      <div class="hero-stage-wrap">
-        <!-- Smart Selector Rail LEFT -->
-        <aside class="hero-rail hero-rail-left" aria-label="Selecionar carro anterior">
-          <button type="button" class="rail-arrow" id="hero-prev" aria-label="Carro anterior">
-            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 15l-6-6-6 6"/></svg>
-          </button>
-          <div class="rail-dots" id="rail-dots-left" role="tablist" aria-label="Seletor de carros"></div>
-          <button type="button" class="rail-arrow" id="hero-next" aria-label="Próximo carro">
-            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
-          </button>
+      <!-- Main Hero Showcase -->
+      <div class="hero-stage" id="hero-frame">
+        <!-- Left Smart Vertical Dot Selector -->
+        <aside class="side-rail side-rail-left" aria-label="Seletor de carros">
+          <button type="button" class="rail-step" id="hero-prev" aria-label="Carro anterior" title="Carro anterior">▲</button>
+          <div class="rail-dots" id="rail-dots-left" role="tablist" aria-label="Alternar carro no hero"></div>
+          <button type="button" class="rail-step" id="hero-next" aria-label="Próximo carro" title="Próximo carro">▼</button>
         </aside>
 
-        <!-- Chamfered Showcase Frame -->
-        <div class="hero-frame" id="hero-frame">
-          <div class="hero-frame-border" aria-hidden="true"></div>
+        <!-- Chamfered Glass Showcase Panel -->
+        <div class="hero-bezel">
+          <svg class="hero-bezel-svg" viewBox="0 0 1120 440" preserveAspectRatio="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="heroBezelGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="rgba(255,230,190,0.45)"/>
+                <stop offset="45%" stop-color="rgba(228,163,83,0.22)"/>
+                <stop offset="100%" stop-color="rgba(255,255,255,0.03)"/>
+              </linearGradient>
+            </defs>
+            <polygon points="34,1 1086,1 1119,34 1119,406 1086,439 34,439 1,406 1,34" fill="rgba(18,12,8,0.16)" stroke="url(#heroBezelGrad)" stroke-width="1.5"/>
+          </svg>
 
-          <div class="hero-meta-top">
-            <span class="hero-eyebrow"><span class="lamp"></span>SERRA NEGRA, 2002 · <span id="hero-brand-label">CHEVROLET</span></span>
-            <span class="hero-counter" id="hero-counter">01 / 06</span>
-          </div>
-
-          <div class="hero-title-layer" id="hero-parallax-title">
+          <!-- Giant Wide Metallic Display Title Behind Car -->
+          <div class="hero-wordmark" id="hero-parallax-title">
             <h1 id="hero-car-title">VECTRA B</h1>
           </div>
 
-          <div class="hero-car-viewport" id="hero-parallax-car">
+          <!-- Huge 4K Studio Car Visual -->
+          <div class="hero-car-wrap" id="hero-parallax-car">
             <img id="hero-car-img" class="hero-car-img is-topdown" src="assets/cars/hero_vectra.webp" width="1920" height="1080" alt="Chevrolet Vectra B 2.2 16V em estúdio" fetchpriority="high">
-          </div>
-
-          <div class="hero-caption">
-            <h2 class="hero-subtitle" id="hero-subtitle">A Lenda do Asfalto de Serra Negra</h2>
-            <p class="hero-desc" id="hero-desc">Corridas noturnas no Posto Aurora, Oficina do Davi e carros nacionais dos anos 90 e 2000 com física real em Godot 4.7.</p>
-            <div class="hero-ctas">
-              <button type="button" class="cta-primary" data-launch-web>
-                <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
-                JOGAR NO NAVEGADOR
-              </button>
-              <a class="cta-secondary" id="hero-download-btn" href="https://github.com/lordjunnior/underground-brasil-site/releases/latest" target="_blank" rel="noopener">
-                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2"/></svg>
-                BAIXAR WINDOWS (v0.13.0)
-              </a>
-            </div>
-            <p class="hero-hint" aria-hidden="true">Role no palco, use as setas <span>← →</span> ou clique nos indicadores laterais para alternar os carros</p>
           </div>
         </div>
 
-        <!-- Smart Selector Rail RIGHT -->
-        <aside class="hero-rail hero-rail-right" aria-label="Indicador de veículo ativo">
-          <span class="rail-tag" id="hero-rail-tag">2.2 16V</span>
-          <div class="rail-dots" id="rail-dots-right" aria-hidden="true"></div>
-          <span class="rail-tag rail-tag-muted">2002</span>
+        <!-- Right Smart Vertical Dot Mirror -->
+        <aside class="side-rail side-rail-right" aria-hidden="true">
+          <div class="rail-dots" id="rail-dots-right"></div>
         </aside>
       </div>
 
-      <!-- CURVED RADIAL ARC TELEMETRY DIAL (01 — 05) -->
-      <div class="dial-shell" aria-label="Especificações do carro selecionado">
-        <div class="dial-arc-glow" aria-hidden="true"></div>
-        <div class="dial-track">
-          <button type="button" class="dial-item dial-1" data-dial="0">
-            <span class="dial-num">01</span>
-            <span class="dial-icon" aria-hidden="true">
-              <svg viewBox="0 0 32 32" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="10" r="3"/><circle cx="23" cy="10" r="3"/><circle cx="9" cy="22" r="3"/><circle cx="23" cy="22" r="3"/><path d="M12 10h8M12 22h8M16 10v12"/></svg>
-            </span>
-            <strong id="spec-drive">DIANTEIRA FWD</strong>
-            <small>SISTEMA DE TRAÇÃO</small>
+      <!-- Centered Tagline & Play Actions directly above the Glowing Arc Rim -->
+      <div class="hero-copy-block">
+        <h2 class="hero-tagline" id="hero-subtitle">A Lenda das Noites de Serra Negra</h2>
+        <p class="hero-subtext" id="hero-desc">Corridas noturnas no Posto Aurora, Oficina do Davi e carros nacionais de 2002 com física real em Godot 4.7.</p>
+        <div class="hero-cta-row">
+          <button type="button" class="hero-btn-play" data-launch-web>
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+            JOGAR NO NAVEGADOR
           </button>
-
-          <button type="button" class="dial-item dial-2" data-dial="1">
-            <span class="dial-num">02</span>
-            <span class="dial-icon" aria-hidden="true">
-              <svg viewBox="0 0 32 32" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 26L12 6h8l6 20M16 9v4M16 17v4"/></svg>
-            </span>
-            <strong id="spec-torque">203 N·m</strong>
-            <small id="spec-engine">MOTOR 2.2 16V</small>
-          </button>
-
-          <button type="button" class="dial-item dial-3 is-active" data-dial="2">
-            <span class="dial-num">03</span>
-            <span class="dial-icon" aria-hidden="true">
-              <svg viewBox="0 0 32 32" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 23a11 11 0 1120 0"/><path d="M16 20l5-7"/><circle cx="16" cy="20" r="2" fill="currentColor"/></svg>
-            </span>
-            <strong id="spec-rpm">6.500 RPM</strong>
-            <small>CORTE DE GIRO</small>
-          </button>
-
-          <button type="button" class="dial-item dial-4" data-dial="3">
-            <span class="dial-num">04</span>
-            <span class="dial-icon" aria-hidden="true">
-              <svg viewBox="0 0 32 32" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 22h20M9 22l3-10h8l3 10M13 12V8h6v4"/></svg>
-            </span>
-            <strong id="spec-mass">1.335 KG</strong>
-            <small>PESO DE RUA</small>
-          </button>
-
-          <button type="button" class="dial-item dial-5" data-dial="4">
-            <span class="dial-num">05</span>
-            <span class="dial-icon" aria-hidden="true">
-              <svg viewBox="0 0 32 32" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M16 5l9 5v12l-9 5-9-5V10l9-5z"/><path d="M16 11v10M11 16h10"/></svg>
-            </span>
-            <strong id="spec-kit">STAGE TURBO</strong>
-            <small>OFICINA DO DAVI</small>
-          </button>
+          <a class="hero-btn-dl" href="https://github.com/lordjunnior/underground-brasil-site/releases/tag/v0.13.0" target="_blank" rel="noopener">
+            BAIXAR WINDOWS · v0.13.0
+          </a>
         </div>
       </div>
 
-      <!-- DUAL FEATURE SHOWCASE CARDS (MATCHING COCKPIT PAIR IN REFERENCE) -->
-      <div class="dual-cards container">
+      <!-- TRUE GEOMETRIC CURVED CONCAVE SEMICIRCULAR ARC DIAL (EXACT REFERENCE RING GEOMETRY) -->
+      <div class="arc-dial-section" aria-label="Especificações técnicas do carro selecionado">
+        <div class="arc-dial-container">
+          <!-- True Circular Ring SVG with Glowing Sodium-Amber Inner Rim & 5 Radial Sectors -->
+          <svg class="arc-ring-svg" viewBox="0 0 1440 330" preserveAspectRatio="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="ringFill" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#1d2228"/>
+                <stop offset="55%" stop-color="#14181e"/>
+                <stop offset="100%" stop-color="#0d1015"/>
+              </linearGradient>
+              <linearGradient id="centerWedge" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="rgba(228,163,83,0.22)"/>
+                <stop offset="100%" stop-color="rgba(16,20,26,0.92)"/>
+              </linearGradient>
+              <linearGradient id="amberRimGrad" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="rgba(228,163,83,0.08)"/>
+                <stop offset="22%" stop-color="rgba(228,163,83,0.55)"/>
+                <stop offset="50%" stop-color="#ffd08a"/>
+                <stop offset="78%" stop-color="rgba(228,163,83,0.55)"/>
+                <stop offset="100%" stop-color="rgba(228,163,83,0.08)"/>
+              </linearGradient>
+              <filter id="amberGlow" x="-15%" y="-30%" width="130%" height="180%">
+                <feGaussianBlur stdDeviation="11" result="blur"/>
+                <feMerge>
+                  <feMergeNode in="blur"/>
+                  <feMergeNode in="SourceGraphic"/>
+                </feMerge>
+              </filter>
+            </defs>
+
+            <!-- Thick dark metallic curved ring band -->
+            <path d="M -40,-10 Q 720,305 1480,-10 L 1480,155 Q 720,455 -40,155 Z" fill="url(#ringFill)"/>
+            <!-- Center focal spotlight sector highlight (03) -->
+            <path d="M 555,140 Q 720,166 885,140 L 905,305 Q 720,330 535,305 Z" fill="url(#centerWedge)"/>
+
+            <!-- 4 Radial metallic divider lines splitting the 5 sectors -->
+            <line x1="278" y1="86" x2="218" y2="232" stroke="rgba(255,255,255,0.14)" stroke-width="1.2"/>
+            <line x1="555" y1="140" x2="536" y2="302" stroke="rgba(255,255,255,0.18)" stroke-width="1.2"/>
+            <line x1="885" y1="140" x2="904" y2="302" stroke="rgba(255,255,255,0.18)" stroke-width="1.2"/>
+            <line x1="1162" y1="86" x2="1222" y2="232" stroke="rgba(255,255,255,0.14)" stroke-width="1.2"/>
+
+            <!-- Bottom outer metallic arc border -->
+            <path d="M -40,155 Q 720,455 1480,155" fill="none" stroke="rgba(255,255,255,0.16)" stroke-width="1.5"/>
+
+            <!-- Intense glowing Sodium-Amber inner arc rim (signature neon curve from reference) -->
+            <path d="M 140,42 Q 720,272 1300,42" fill="none" stroke="#e4a353" stroke-width="7" opacity="0.48" filter="url(#amberGlow)"/>
+            <path d="M -40,-10 Q 720,305 1480,-10" fill="none" stroke="url(#amberRimGrad)" stroke-width="2.6"/>
+          </svg>
+
+          <!-- 5 Arc-Positioned Telemetry Sectors (01 — 05) -->
+          <div class="arc-sectors">
+            <button type="button" class="arc-cell arc-c1" data-dial="0">
+              <span class="arc-num">01</span>
+              <span class="arc-icon" aria-hidden="true">
+                <svg viewBox="0 0 32 32" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="10" r="3"/><circle cx="23" cy="10" r="3"/><circle cx="9" cy="22" r="3"/><circle cx="23" cy="22" r="3"/><path d="M12 10h8M12 22h8M16 10v12"/></svg>
+              </span>
+              <strong id="spec-drive">DIANTEIRA FWD</strong>
+              <small>SISTEMA DE TRAÇÃO</small>
+            </button>
+
+            <button type="button" class="arc-cell arc-c2" data-dial="1">
+              <span class="arc-num">02</span>
+              <span class="arc-icon" aria-hidden="true">
+                <svg viewBox="0 0 32 32" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 26L12 6h8l5 20M16 9v4M16 17v5"/></svg>
+              </span>
+              <strong id="spec-torque">203 N·m</strong>
+              <small id="spec-engine">MOTOR 2.2 16V</small>
+            </button>
+
+            <button type="button" class="arc-cell arc-c3 is-active" data-dial="2">
+              <span class="arc-num">03</span>
+              <span class="arc-icon" aria-hidden="true">
+                <svg viewBox="0 0 32 32" width="34" height="34" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 23a11 11 0 1122 0"/><path d="M16 20l6-8"/><circle cx="16" cy="20" r="2.2" fill="currentColor"/></svg>
+              </span>
+              <strong id="spec-rpm">6.500 RPM</strong>
+              <small>CORTE DE GIRO</small>
+            </button>
+
+            <button type="button" class="arc-cell arc-c4" data-dial="3">
+              <span class="arc-num">04</span>
+              <span class="arc-icon" aria-hidden="true">
+                <svg viewBox="0 0 32 32" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 24v-6M13 24V12M20 24v-9M27 24V8"/></svg>
+              </span>
+              <strong id="spec-mass">1.335 KG</strong>
+              <small>PESO DE RUA</small>
+            </button>
+
+            <button type="button" class="arc-cell arc-c5" data-dial="4">
+              <span class="arc-num">05</span>
+              <span class="arc-icon" aria-hidden="true">
+                <svg viewBox="0 0 32 32" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="7" y="9" width="18" height="16" rx="2"/><path d="M12 9V6h8v3M16 14v6M13 17h6"/></svg>
+              </span>
+              <strong id="spec-kit">STAGE TURBO</strong>
+              <small>OFICINA DO DAVI</small>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- DUAL SHOWCASE CARDS TUCKED DIRECTLY UNDER THE CURVED ARC (EXACT REFERENCE COMPOSITION) -->
+      <div class="dual-wrap container">
         <article class="dual-card" data-lightbox="assets/oficina.webp" data-caption="Oficina do Davi — Gol GTi G2 no elevador em Serra Negra">
-          <img class="dual-img dual-img-oficina" src="assets/oficina.webp" width="1440" height="810" loading="eager" alt="Gol GTi vermelho no elevador da Oficina do Davi com bancada e ferramentas">
-          <div class="dual-shade"></div>
-          <div class="dual-content">
+          <img class="dual-photo dual-photo-oficina" src="assets/oficina.webp" width="1440" height="810" loading="eager" alt="Gol GTi vermelho no elevador da Oficina do Davi">
+          <div class="dual-gradient"></div>
+          <div class="dual-overlay">
             <h3>FEITO NA<br>OFICINA</h3>
-            <p>Compre, conserte e prepare com 10 peças reais, rodas, pintura e turbo. Tudo muda o que você vê e sente na rua.</p>
+            <p>Motor, suspensão, rodas, pintura e turbo preparados na Oficina do Davi com impacto real no asfalto.</p>
           </div>
         </article>
 
-        <article class="dual-card" data-lightbox="assets/racha-largada.webp" data-caption="Racha no Posto Aurora — Largada de 800 m no semáforo contra o Rato">
-          <img class="dual-img" src="assets/racha-largada.webp" width="1440" height="810" loading="eager" alt="Vectra B alinhado no semáforo de arrancada no Posto Aurora à noite">
-          <div class="dual-shade"></div>
-          <div class="dual-content">
-            <ul class="dual-bullets">
+        <article class="dual-card" data-lightbox="assets/volante.webp" data-caption="Rua das Oficinas à noite — Vectra B pronto para o racha">
+          <img class="dual-photo" src="assets/volante.webp" width="1440" height="810" loading="eager" alt="Vectra B na Rua das Oficinas à noite em Serra Negra">
+          <div class="dual-gradient"></div>
+          <div class="dual-overlay">
+            <ul class="dual-list">
               <li>800 METROS</li>
               <li>SEMÁFORO</li>
               <li>RIVAIS REAIS.</li>
             </ul>
-            <p>Alinhe no Posto Aurora contra Rato, Tico, Nando e Baiano com vácuo, two-step e cronômetro no milésimo.</p>
+            <p>Arrancadas noturnas contra Rato, Tico, Nando e Baiano com vácuo, two-step e física Jolt em tempo real.</p>
           </div>
         </article>
       </div>
     </section>
 
-    <!-- SECTION 2: SELECT YOUR CAR BY BRANDS (EXACT REFERENCE BRAND GRID) -->
-    <section id="montadoras" class="section-brands container">
-      <div class="section-head">
-        <div class="section-title-group">
-          <span class="accent-bar" aria-hidden="true"></span>
-          <h2><strong>ESCOLHA</strong> POR MONTADORA</h2>
+    <!-- ==================== BAND 2: SELECT YOUR CAR BY BRANDS (EXACT REFERENCE GRID) ==================== -->
+    <section id="montadoras" class="section-block container">
+      <div class="band-header">
+        <div class="band-title">
+          <span class="band-bar" aria-hidden="true"></span>
+          <h2><strong>ESCOLHA</strong> SEU CARRO POR</h2>
         </div>
-        <div class="mode-switch" role="tablist" aria-label="Alternar filtro por montadora ou tração">
-          <button type="button" class="pill-toggle is-active" data-brand-mode="brands" role="tab" aria-selected="true">MONTADORAS</button>
-          <button type="button" class="pill-toggle" data-brand-mode="drive" role="tab" aria-selected="false">TRAÇÃO</button>
+        <div class="band-tabs" role="tablist" aria-label="Alternar filtro">
+          <button type="button" class="tab-pill is-active" data-brand-mode="brands" role="tab" aria-selected="true">MONTADORAS</button>
+          <button type="button" class="tab-pill" data-brand-mode="drive" role="tab" aria-selected="false">TRAÇÃO</button>
         </div>
       </div>
 
-      <!-- Brands Grid -->
-      <div class="brands-grid" id="brands-grid">
-        <button type="button" class="brand-tile is-selected" data-brand="all">
-          <img class="brand-logo-all" src="assets/logo.webp" width="640" height="225" alt="Underground Brasil">
-          <span>TODAS AS MARCAS</span>
-          <small>6 carros + Lenda</small>
+      <!-- 2x3 Metallic Automotive Brand Emblems Grid -->
+      <div class="brands-matrix" id="brands-grid">
+        <!-- CHEVROLET (Rich 3D Gold/Chrome Bowtie) -->
+        <button type="button" class="emblem-cell" data-brand="chevrolet" aria-label="Filtrar Chevrolet">
+          <svg class="emblem-svg" viewBox="0 0 180 76" aria-hidden="true">
+            <defs>
+              <linearGradient id="chevGold" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#f7d58b"/>
+                <stop offset="48%" stop-color="#d49638"/>
+                <stop offset="100%" stop-color="#875415"/>
+              </linearGradient>
+              <linearGradient id="chromeRim" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#ffffff"/>
+                <stop offset="50%" stop-color="#a8b0b8"/>
+                <stop offset="100%" stop-color="#586068"/>
+              </linearGradient>
+            </defs>
+            <path d="M18 28 H62 L69 16 H111 L118 28 H162 L152 48 H118 L111 60 H69 L62 48 H28 Z" fill="url(#chromeRim)"/>
+            <path d="M26 31 H65 L72 20 H108 L115 31 H154 L146 45 H115 L108 56 H72 L65 45 H34 Z" fill="url(#chevGold)"/>
+            <path d="M29 33 H67 L73 23 H107 L113 33 H150 L147 38 H32 Z" fill="rgba(255,255,255,0.22)"/>
+          </svg>
+          <span class="emblem-name">CHEVROLET</span>
         </button>
 
-        <button type="button" class="brand-tile" data-brand="chevrolet">
-          <svg class="brand-logo" viewBox="0 0 120 48" aria-hidden="true">
-            <path d="M12 19h28l4-8h32l4 8h28l-6 10H76l-4 8H40l-4-8H6l6-10z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="miter"/>
-            <path d="M21 22h22l3-6h28l3 6h22l-3 4H74l-3 6H43l-3-6H18l3-4z" fill="currentColor" opacity=".2"/>
+        <!-- VOLKSWAGEN (Rich 3D Sculpted Chrome Roundel) -->
+        <button type="button" class="emblem-cell" data-brand="volkswagen" aria-label="Filtrar Volkswagen">
+          <svg class="emblem-svg emblem-round" viewBox="0 0 84 84" aria-hidden="true">
+            <defs>
+              <linearGradient id="vwChrome" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#f6f8fa"/>
+                <stop offset="45%" stop-color="#a8b2bc"/>
+                <stop offset="100%" stop-color="#5c6570"/>
+              </linearGradient>
+              <radialGradient id="vwBg" cx="35%" cy="28%" r="72%">
+                <stop offset="0%" stop-color="#26364c"/>
+                <stop offset="100%" stop-color="#0e1622"/>
+              </radialGradient>
+            </defs>
+            <circle cx="42" cy="42" r="36" fill="url(#vwBg)" stroke="url(#vwChrome)" stroke-width="4.5"/>
+            <circle cx="42" cy="42" r="31" fill="none" stroke="rgba(255,255,255,0.25)" stroke-width="1"/>
+            <path d="M25 17 L42 48 L59 17" fill="none" stroke="url(#vwChrome)" stroke-width="5.2" stroke-linejoin="miter"/>
+            <path d="M16 32 L33 67 L42 51 L51 67 L68 32" fill="none" stroke="url(#vwChrome)" stroke-width="5.2" stroke-linejoin="miter"/>
           </svg>
-          <span>CHEVROLET</span>
-          <small>Vectra · Astra · Omega</small>
+          <span class="emblem-name">VOLKSWAGEN</span>
         </button>
 
-        <button type="button" class="brand-tile" data-brand="volkswagen">
-          <svg class="brand-logo" viewBox="0 0 64 64" aria-hidden="true">
-            <circle cx="32" cy="32" r="24" fill="none" stroke="currentColor" stroke-width="2.6"/>
-            <path d="M20 14l12 23 12-23M14 23l13 26 5-10 5 10 13-26" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/>
+        <!-- FIAT (Classic 2000s Metallic Crimson & Chrome Shield) -->
+        <button type="button" class="emblem-cell" data-brand="fiat" aria-label="Filtrar Fiat">
+          <svg class="emblem-svg" viewBox="0 0 150 76" aria-hidden="true">
+            <defs>
+              <linearGradient id="fiatRed" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#c92530"/>
+                <stop offset="100%" stop-color="#6b0d14"/>
+              </linearGradient>
+            </defs>
+            <rect x="20" y="12" width="110" height="52" rx="10" fill="url(#fiatRed)" stroke="url(#chromeRim)" stroke-width="4"/>
+            <text x="75" y="48" text-anchor="middle" fill="#f3f5f7" font-family="Orbitron,sans-serif" font-size="27" font-weight="900" letter-spacing="4">FIAT</text>
           </svg>
-          <span>VOLKSWAGEN</span>
-          <small>Gol GTi G2</small>
+          <span class="emblem-name">FIAT</span>
         </button>
 
-        <button type="button" class="brand-tile" data-brand="fiat">
-          <svg class="brand-logo" viewBox="0 0 120 48" aria-hidden="true">
-            <rect x="20" y="9" width="80" height="30" rx="5" fill="none" stroke="currentColor" stroke-width="2.4"/>
-            <path d="M35 16l-5 16M48 16l-5 16M61 16l-5 16M74 16l-5 16M87 16l-5 16" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/>
+        <!-- HONDA (Rich Sculpted Chrome H Emblem) -->
+        <button type="button" class="emblem-cell" data-brand="honda" aria-label="Filtrar Honda">
+          <svg class="emblem-svg emblem-round" viewBox="0 0 88 76" aria-hidden="true">
+            <path d="M14 10 H74 C80 10 83 14 82 21 L77 56 C76 63 71 67 64 67 H24 C17 67 12 63 11 56 L6 21 C5 14 8 10 14 10 Z" fill="rgba(20,25,32,0.85)" stroke="url(#chromeRim)" stroke-width="4.5"/>
+            <path d="M23 15 L29 61 M65 15 L59 61 M28 41 C37 38 51 38 60 41" fill="none" stroke="url(#chromeRim)" stroke-width="6.5" stroke-linecap="round"/>
           </svg>
-          <span>FIAT</span>
-          <small>Marea Weekend Turbo</small>
+          <span class="emblem-name">HONDA</span>
         </button>
 
-        <button type="button" class="brand-tile" data-brand="honda">
-          <svg class="brand-logo" viewBox="0 0 64 56" aria-hidden="true">
-            <path d="M12 10h40c4 0 6 3 5 8l-3 22c-1 5-4 8-9 8H19c-5 0-8-3-9-8L7 18c-1-5 1-8 5-8z" fill="none" stroke="currentColor" stroke-width="2.4"/>
-            <path d="M21 15l2 26M43 15l-2 26M22 29c5-2 15-2 20 0" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+        <!-- MITSUBISHI (Iconic Glossy Crimson Three-Diamond Emblem) -->
+        <button type="button" class="emblem-cell" data-brand="mitsubishi" aria-label="Filtrar Mitsubishi">
+          <svg class="emblem-svg emblem-round" viewBox="0 0 88 78" aria-hidden="true">
+            <defs>
+              <linearGradient id="mitsuRed" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#f02d38"/>
+                <stop offset="100%" stop-color="#8f0d15"/>
+              </linearGradient>
+            </defs>
+            <polygon points="44,6 56,28 44,46 32,28" fill="url(#mitsuRed)" stroke="rgba(255,255,255,0.22)" stroke-width="1"/>
+            <polygon points="44,46 69,46 80,68 55,68" fill="url(#mitsuRed)" stroke="rgba(255,255,255,0.22)" stroke-width="1"/>
+            <polygon points="44,46 19,46 8,68 33,68" fill="url(#mitsuRed)" stroke="rgba(255,255,255,0.22)" stroke-width="1"/>
           </svg>
-          <span>HONDA</span>
-          <small>Civic EX 1.6 16V</small>
+          <span class="emblem-name">MITSUBISHI</span>
         </button>
 
-        <button type="button" class="brand-tile" data-brand="mitsubishi">
-          <svg class="brand-logo" viewBox="0 0 72 60" aria-hidden="true">
-            <polygon points="36,6 45,23 36,36 27,23" fill="none" stroke="currentColor" stroke-width="2.2"/>
-            <polygon points="36,36 56,36 64,51 44,51" fill="none" stroke="currentColor" stroke-width="2.2"/>
-            <polygon points="36,36 16,36 8,51 28,51" fill="none" stroke="currentColor" stroke-width="2.2"/>
-          </svg>
-          <span>MITSUBISHI</span>
-          <small>Eclipse GSX · Lenda</small>
+        <!-- TODAS AS MARCAS (Official Underground Brasil Logo) -->
+        <button type="button" class="emblem-cell is-selected" data-brand="all" aria-label="Mostrar todas as marcas">
+          <img class="emblem-ub-logo" src="assets/logo.webp" width="640" height="225" alt="Underground Brasil">
+          <span class="emblem-name">TODOS OS CARROS</span>
         </button>
       </div>
 
-      <!-- Drivetrain Quick Filter (Hidden by default, toggled via "TRAÇÃO") -->
-      <div class="drive-grid" id="drive-grid" hidden>
-        <button type="button" class="brand-tile is-selected" data-drive="all">
-          <span class="drive-code">ALL</span>
-          <span>TODAS AS TRAÇÕES</span>
-          <small>Frota completa de 2002</small>
+      <!-- Drivetrain Matrix (hidden unless TRAÇÃO tab clicked) -->
+      <div class="drive-matrix" id="drive-grid" hidden>
+        <button type="button" class="emblem-cell is-selected" data-drive="all">
+          <span class="drive-big">ALL</span>
+          <span class="emblem-name">TODAS AS TRAÇÕES</span>
         </button>
-        <button type="button" class="brand-tile" data-drive="FWD">
-          <span class="drive-code">FWD</span>
-          <span>TRAÇÃO DIANTEIRA</span>
-          <small>Vectra · Gol · Astra · Civic · Marea</small>
+        <button type="button" class="emblem-cell" data-drive="FWD">
+          <span class="drive-big">FWD</span>
+          <span class="emblem-name">DIANTEIRA</span>
         </button>
-        <button type="button" class="brand-tile" data-drive="RWD">
-          <span class="drive-code">RWD</span>
-          <span>TRAÇÃO TRASEIRA</span>
-          <small>Omega CD 4.1 Seis em Linha</small>
+        <button type="button" class="emblem-cell" data-drive="RWD">
+          <span class="drive-big">RWD</span>
+          <span class="emblem-name">TRASEIRA</span>
         </button>
-        <button type="button" class="brand-tile" data-drive="AWD">
-          <span class="drive-code">AWD</span>
-          <span>TRAÇÃO INTEGRAL</span>
-          <small>Eclipse GSX 1995 (Lenda)</small>
+        <button type="button" class="emblem-cell" data-drive="AWD">
+          <span class="drive-big">AWD</span>
+          <span class="emblem-name">INTEGRAL (LENDA)</span>
         </button>
       </div>
     </section>
 
-    <!-- TELEMETRY RULER DIVIDER (EXACT DETAIL FROM REFERENCE) -->
-    <div class="telemetry-ruler" aria-hidden="true"></div>
+    <!-- FULL-WIDTH PRECISION TELEMETRY RULER DIVIDER (EXACT REFERENCE DETAIL) -->
+    <div class="ruler-divider" aria-hidden="true"></div>
 
-    <!-- SECTION 3: CAR CATALOG GRID (EXACT CHAMFERED 3-COLUMN SHOWROOM CARDS) -->
-    <section id="frota" class="section-fleet container">
-      <div class="section-head">
-        <div class="section-title-group">
-          <span class="accent-bar" aria-hidden="true"></span>
+    <!-- ==================== BAND 3: CAR CATALOG (EXACT 3x2 CHAMFERED CHROME-BEVELED CARDS) ==================== -->
+    <section id="frota" class="section-block container">
+      <div class="band-header">
+        <div class="band-title">
+          <span class="band-bar" aria-hidden="true"></span>
           <h2><strong>CARROS</strong> DO JOGO</h2>
         </div>
-        <div class="filter-pills" role="tablist" aria-label="Filtrar frota">
-          <button type="button" class="pill-toggle is-active" data-tag="all">TODOS</button>
-          <button type="button" class="pill-toggle" data-tag="street">RUA</button>
-          <button type="button" class="pill-toggle" data-tag="turbo">TURBO</button>
-          <button type="button" class="pill-toggle" data-tag="legend">LENDAS</button>
+        <div class="band-tabs" role="tablist" aria-label="Filtrar categoria">
+          <button type="button" class="tab-pill" data-tag="street">RUA</button>
+          <button type="button" class="tab-pill" data-tag="turbo">TURBO</button>
+          <button type="button" class="tab-pill is-active" data-tag="all">POPULARES</button>
         </div>
       </div>
 
-      <div class="fleet-grid" id="fleet-grid"></div>
-
-      <!-- FEATURED LEGEND BANNER: SOMBRA NEGRA & ECLIPSE VERDE -->
-      <article class="legend-banner" id="lenda-card">
-        <div class="legend-media" data-lightbox="assets/sombra-negra.webp" data-caption="O Sombra Negra na zona industrial de Serra Negra">
-          <img src="assets/sombra-negra.webp" width="1440" height="810" loading="lazy" alt="O Sombra Negra com blower no capô na rua noturna de Serra Negra">
-          <span class="legend-badge">LENDA URBANA · CAPÍTULO 1</span>
-        </div>
-        <div class="legend-body">
-          <span class="legend-kicker">CONTADA EM VOZ BAIXA NO BAR DO TONHO</span>
-          <h3>O SOMBRA NEGRA &amp; O ECLIPSE VERDE</h3>
-          <p>"No começo dos anos 2000 passou por aqui uma dupla de fora. Um deles andava num Eclipse GSX 95 verde, tração nas quatro. Ganhou da rua inteira e sumiu sem deixar rastro." Conquiste respeito, investigue na Locadora Vídeo 7 e restaure a lenda na Oficina do Davi.</p>
-          <div class="legend-specs">
-            <div><span>ECLIPSE GSX 95</span><strong>AWD · 7.000 RPM · 1.415 KG</strong></div>
-            <div><span>STATUS</span><strong>DESBLOQUEÁVEL NA CAMPANHA</strong></div>
-          </div>
-        </div>
-      </article>
+      <div class="catalog-grid" id="fleet-grid"></div>
     </section>
 
-    <!-- SECTION 4: CHAMFERED PLAY HUB + GAMEPLAY VIDEO CONSOLE (MATCHING REFERENCE BOTTOM BANNER) -->
-    <section id="jogar" class="section-play container">
-      <div class="play-console">
-        <div class="play-console-frame">
-          <div class="play-console-left">
-            <span class="play-kicker"><span class="lamp"></span>BUILD v0.13.0 · GODOT 4.7.2 · JOLT PHYSICS</span>
-            <h2>JOGUE AGORA</h2>
-            <p>Não fique só olhando as fotos. Alinhe no <strong>Racha do Posto Aurora</strong> agora mesmo no seu navegador (WebGL2) ou baixe a versão completa para Windows com campanha, Oficina do Davi, rádio e gráficos Forward+.</p>
+    <!-- ==================== BAND 4: BOTTOM CHAMFERED CHROME CONSOLE (JOGUE AGORA + GAMEPLAY VIDEO) ==================== -->
+    <section id="jogar" class="section-console container">
+      <div class="console-shell">
+        <svg class="console-frame-svg" viewBox="0 0 1200 340" preserveAspectRatio="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="consoleChrome" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="rgba(255,255,255,0.68)"/>
+              <stop offset="30%" stop-color="rgba(255,255,255,0.14)"/>
+              <stop offset="68%" stop-color="rgba(228,163,83,0.45)"/>
+              <stop offset="100%" stop-color="rgba(255,255,255,0.58)"/>
+            </linearGradient>
+            <linearGradient id="consoleBg" x1="0" y1="0" x2="1" y2="0.8">
+              <stop offset="0%" stop-color="#191f28"/>
+              <stop offset="52%" stop-color="#10151d"/>
+              <stop offset="100%" stop-color="#0b0e13"/>
+            </linearGradient>
+          </defs>
+          <!-- Outer chamfered chrome shell with notched bottom vent cutout (exact reference silhouette) -->
+          <polygon points="34,2 1166,2 1198,34 1198,306 1166,338 560,338 532,306 34,306 2,274 2,34" fill="url(#consoleBg)" stroke="url(#consoleChrome)" stroke-width="2"/>
+          <!-- Slanted metallic vent stripes tucked into the bottom notch -->
+          <g fill="rgba(228,163,83,0.34)">
+            <polygon points="350,316 368,316 356,336 338,336"/>
+            <polygon points="380,316 398,316 386,336 368,336"/>
+            <polygon points="410,316 428,316 416,336 398,336" fill="#e4a353"/>
+            <polygon points="440,316 458,316 446,336 428,336"/>
+            <polygon points="470,316 488,316 476,336 458,336"/>
+          </g>
+        </svg>
 
-            <div class="play-actions">
-              <button type="button" class="cta-primary" data-launch-web>
-                <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
-                INICIAR NO NAVEGADOR
+        <div class="console-grid">
+          <div class="console-left">
+            <h2>JOGUE AGORA</h2>
+            <p>Corra o <strong>Racha no Posto Aurora</strong> direto no seu navegador em 3D (Godot 4.7) ou baixe a build completa de Windows com campanha, Oficina do Davi e gráficos Forward+.</p>
+
+            <div class="console-actions">
+              <button type="button" class="console-pill-play" data-launch-web>
+                <span>INICIAR NO NAVEGADOR</span>
+                <span class="pill-arrow-circle" aria-hidden="true">▶</span>
               </button>
-              <a class="cta-secondary" id="console-download-btn" href="https://github.com/lordjunnior/underground-brasil-site/releases/latest" target="_blank" rel="noopener">
-                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2"/></svg>
-                BAIXAR WINDOWS (.EXE)
+              <a class="console-pill-dl" href="https://github.com/lordjunnior/underground-brasil-site/releases/tag/v0.13.0" target="_blank" rel="noopener">
+                <span>BAIXAR WINDOWS · v0.13.0</span>
+                <span class="pill-arrow-circle pill-arrow-dark" aria-hidden="true">↓</span>
               </a>
             </div>
 
-            <div class="controls-strip" aria-label="Controles principais do jogo">
-              <span><kbd>WASD</kbd> Dirigir</span>
-              <span><kbd>ESPAÇO</kbd> Freio de mão</span>
-              <span><kbd>Q / E</kbd> Marchas</span>
-              <span><kbd>R</kbd> Revanche</span>
-              <span><kbd>TAB</kbd> Meu carro</span>
-              <span><kbd>V</kbd> Rival</span>
-              <span><kbd>K</kbd> Preparado</span>
-              <span><kbd>O</kbd> Rádio</span>
+            <div class="console-keys" aria-label="Controles principais">
+              <span><b>WASD</b> Dirigir</span>
+              <span><b>ESPAÇO</b> Freio</span>
+              <span><b>Q/E</b> Marchas</span>
+              <span><b>R</b> Revanche</span>
+              <span><b>TAB</b> Carro</span>
+              <span><b>V</b> Rival</span>
             </div>
           </div>
 
-          <div class="play-console-right">
-            <div class="video-card" id="gameplay-video-card">
+          <div class="console-right">
+            <div class="gameplay-box" id="gameplay-video-card">
               <video id="gameplay-video" poster="assets/gameplay-poster.webp" preload="metadata" playsinline muted loop>
                 <source src="assets/gameplay-racha.mp4" type="video/mp4">
               </video>
-              <button type="button" class="video-play-btn" id="video-toggle-btn" aria-label="Reproduzir vídeo de gameplay do Racha">
-                <svg viewBox="0 0 24 24" width="32" height="32" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+              <button type="button" class="gameplay-play-circle" id="video-toggle-btn" aria-label="Reproduzir vídeo de gameplay">
+                <svg viewBox="0 0 24 24" width="34" height="34" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
               </button>
-              <div class="video-caption">
-                <span>GAMEPLAY REAL · GODOT 4.7</span>
-                <strong>GOL vs RATO · 800m POSTO AURORA</strong>
-              </div>
             </div>
           </div>
         </div>
-        <div class="console-stripes" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
-      </div>
-
-      <!-- LIVE EMBEDDED GODOT WEB PLAYER THEATER -->
-      <div class="game-theater" id="game-theater" hidden>
-        <div class="theater-bar">
-          <div class="theater-title">
-            <span class="play-dot" aria-hidden="true"></span>
-            <strong>UNDERGROUND BRASIL · WEB BUILD</strong>
-            <span class="theater-sub">Racha no Posto Aurora · Clique na tela do jogo para ativar teclado</span>
-          </div>
-          <div class="theater-tools">
-            <button type="button" class="theater-btn" id="theater-reload">REINICIAR</button>
-            <button type="button" class="theater-btn" id="theater-fullscreen">TELA CHEIA</button>
-            <button type="button" class="theater-btn theater-btn-close" id="theater-close">FECHAR ✕</button>
-          </div>
-        </div>
-        <div class="theater-stage" id="theater-stage">
-          <iframe id="godot-iframe" title="Underground Brasil — Jogo Web Godot 4.7" allow="autoplay; fullscreen; gamepad" allowfullscreen></iframe>
-        </div>
-        <div class="theater-footer">
-          <span><strong>Controles no Racha:</strong> <kbd>W A S D</kbd> ou <kbd>Setas</kbd> dirigir · <kbd>Espaço</kbd> freio de mão · <kbd>R</kbd> largar de novo · <kbd>Tab</kbd> trocar carro · <kbd>V</kbd> trocar rival · <kbd>K</kbd> original/preparado · <kbd>M</kbd> câmbio · <kbd>G</kbd> gráfico leve · <kbd>F1</kbd> ajuda</span>
-          <a href="jogar/index.html" target="_blank" rel="noopener">Abrir em nova aba ↗</a>
-        </div>
-      </div>
-    </section>
-
-    <!-- SECTION 5: HISTÓRIA, PERSONAGENS & GALERIA DE SERRA NEGRA -->
-    <section id="historia" class="section-world container">
-      <div class="section-head">
-        <div class="section-title-group">
-          <span class="accent-bar" aria-hidden="true"></span>
-          <h2><strong>SERRA NEGRA</strong> · 2002</h2>
-        </div>
-        <span class="section-sub">RIVAIS, PERSONAGENS &amp; CENAS REAIS NO GODOT</span>
-      </div>
-
-      <div class="characters-row">
-        <article class="char-card">
-          <span class="char-role">MECÂNICO · OFICINA DO DAVI</span>
-          <h3>DAVI</h3>
-          <p>"Você segura o volante igual ao seu pai. O carro é bom, mas está pedindo socorro. Põe para dentro que eu mostro — só que quem vai sujar a mão é você."</p>
-        </article>
-        <article class="char-card">
-          <span class="char-role">RIVAL · ASTRA TURBO</span>
-          <h3>RATO</h3>
-          <p>"Prazer, Rafael Montenegro. Aqui todo mundo me chama de Rato. Decora o nome, porque você vai ver muito a minha traseira na reta do Posto Aurora."</p>
-        </article>
-        <article class="char-card">
-          <span class="char-role">VETERANO · BAR DO TONHO</span>
-          <h3>SEU OSVALDO</h3>
-          <p>"Senta. O Davi avisou que você vinha. Vou te contar uma história que aqui em Serra Negra a gente só conta em voz baixa: a do Sombra Negra."</p>
-        </article>
-      </div>
-
-      <div class="scene-gallery">
-        <button type="button" class="scene-tile scene-wide" data-lightbox="assets/rua.webp" data-caption="Rua das Oficinas à noite — Locadora Vídeo 7, Oficina do Davi e Vectra B">
-          <img src="assets/rua.webp" width="1440" height="810" loading="lazy" alt="Rua das Oficinas à noite com Locadora Vídeo 7 e Oficina do Davi">
-          <span>RUA DAS OFICINAS <b>↗</b></span>
-        </button>
-        <button type="button" class="scene-tile" data-lightbox="assets/racha-reta.webp" data-caption="Disputa na reta de 800 metros com vácuo e telemetria digital">
-          <img src="assets/racha-reta.webp" width="1440" height="810" loading="lazy" alt="Vectra B acelerando na reta noturna com painel digital e vácuo ativo">
-          <span>DISPUTA NA RETA <b>↗</b></span>
-        </button>
-        <button type="button" class="scene-tile" data-lightbox="assets/posto.webp" data-caption="Pátio do Posto Aurora — Encontro noturno com Chevette, Uno e Gol">
-          <img src="assets/posto.webp" width="1440" height="810" loading="lazy" alt="Carros estacionados no pátio do Posto Aurora à noite">
-          <span>POSTO AURORA <b>↗</b></span>
-        </button>
-        <button type="button" class="scene-tile" data-lightbox="assets/volante.webp" data-caption="Câmera ao volante atrás do Vectra B passando pelo Mercadinho Aurora">
-          <img src="assets/volante.webp" width="1440" height="810" loading="lazy" alt="Visão traseira do Vectra B passando em frente ao Mercadinho Aurora">
-          <span>AO VOLANTE <b>↗</b></span>
-        </button>
       </div>
     </section>
   </main>
 
-  <!-- 4-COLUMN AUTOMOTIVE FOOTER (EXACT STRUCTURE FROM REFERENCE) -->
-  <footer class="site-footer">
-    <div class="footer-inner container">
-      <div class="footer-col footer-brand">
-        <a class="brand" href="#topo" aria-label="Underground Brasil, início">
-          <img class="brand-logo-img footer-logo-img" src="assets/logo.webp" width="640" height="225" alt="Underground Brasil: Lendas do Asfalto">
+  <!-- ==================== BAND 5: CLEAN 4-COLUMN FOOTER (EXACT REFERENCE STRUCTURE) ==================== -->
+  <footer class="footer">
+    <div class="footer-grid container">
+      <div class="footer-brand-col">
+        <a href="#topo" aria-label="Underground Brasil, início">
+          <img class="footer-logo" src="assets/logo.webp" width="640" height="225" alt="Underground Brasil: Lendas do Asfalto">
         </a>
-        <p>Corrida de rua brasileira ambientada em Serra Negra, 2002. Desenvolvido no Godot 4.7 com física Jolt, oficina, história e lendas do asfalto.</p>
+        <p>Corridas noturnas, oficina do Davi e clássicos nacionais dos anos 90 e 2000 em Serra Negra, 2002. Desenvolvido em Godot 4.7.</p>
       </div>
 
       <div class="footer-col">
@@ -455,66 +468,87 @@
         <ul>
           <li><a href="#showroom">Showroom</a></li>
           <li><a href="#montadoras">Montadoras</a></li>
-          <li><a href="#frota">Frota do Jogo</a></li>
-          <li><a href="#jogar">Jogar Agora</a></li>
-          <li><a href="#historia">Serra Negra</a></li>
+          <li><a href="#frota">Carros do Jogo</a></li>
+          <li><a href="#jogar">Gameplay &amp; Jogar</a></li>
         </ul>
       </div>
 
       <div class="footer-col">
-        <h4>O JOGO</h4>
+        <h4>JOGAR</h4>
         <ul>
           <li><a href="#jogar" data-launch-web>Jogar no Navegador (Web)</a></li>
-          <li><a href="https://github.com/lordjunnior/underground-brasil-site/releases/latest" target="_blank" rel="noopener">Download Windows v0.13.0</a></li>
-          <li><a href="#frota">7 Carros Clássicos</a></li>
-          <li><a href="#historia">Oficina do Davi &amp; Rivais</a></li>
+          <li><a href="jogar/index.html" target="_blank" rel="noopener">Abrir Jogo em Tela Cheia ↗</a></li>
+          <li><a href="https://github.com/lordjunnior/underground-brasil-site/releases/tag/v0.13.0" target="_blank" rel="noopener">Download Windows v0.13.0</a></li>
         </ul>
       </div>
 
       <div class="footer-col">
-        <h4>DESENVOLVIMENTO</h4>
+        <h4>PROJETO</h4>
         <ul>
           <li><span>Criado por Lord Junnior</span></li>
-          <li><span>Engine: Godot 4.7.2 · Jolt</span></li>
-          <li><span>Build Atual: v0.13.0</span></li>
+          <li><span>Godot 4.7.2 · Jolt Physics</span></li>
           <li><a href="https://github.com/lordjunnior" target="_blank" rel="noopener">GitHub @lordjunnior ↗</a></li>
         </ul>
       </div>
     </div>
 
-    <div class="footer-bottom container">
-      <span>© 2026 UNDERGROUND BRASIL: LENDAS DO ASFALTO · TODOS OS DIREITOS RESERVADOS.</span>
-      <a href="#topo">VOLTAR AO TOPO ↑</a>
+    <div class="footer-bar container">
+      <span>© 2026 UNDERGROUND BRASIL: LENDAS DO ASFALTO.</span>
+      <a href="#topo">TOPO ↑</a>
     </div>
   </footer>
 
-  <!-- CAR DETAIL MODAL -->
+  <!-- ==================== FULLSCREEN LIVE GODOT 4.7 WEB GAME THEATER MODAL ==================== -->
+  <div class="modal modal-game" id="game-modal" role="dialog" aria-modal="true" aria-label="Underground Brasil — Jogar no Navegador" hidden>
+    <div class="modal-backdrop" id="game-backdrop"></div>
+    <div class="game-theater">
+      <div class="theater-bar">
+        <div class="theater-left">
+          <img class="theater-logo" src="assets/logo.webp" alt="Underground Brasil">
+          <span class="theater-status">RACHA NO POSTO AURORA · CLIQUE NA PISTA PARA ATIVAR TECLADO</span>
+        </div>
+        <div class="theater-actions">
+          <button type="button" class="t-btn" id="theater-reload">REINICIAR</button>
+          <button type="button" class="t-btn" id="theater-fullscreen">TELA CHEIA</button>
+          <button type="button" class="t-btn t-btn-close" id="theater-close">FECHAR ✕</button>
+        </div>
+      </div>
+      <div class="theater-canvas-wrap" id="theater-stage">
+        <iframe id="godot-iframe" title="Underground Brasil — Jogo Web Godot 4.7" allow="autoplay; fullscreen; gamepad" allowfullscreen></iframe>
+      </div>
+      <div class="theater-foot">
+        <span><b>WASD / Setas</b> dirigir · <b>Espaço</b> freio de mão · <b>Q/E</b> marchas · <b>R</b> largar de novo · <b>Tab</b> meu carro · <b>V</b> rival · <b>K</b> turbo · <b>G</b> gráfico leve</span>
+        <a href="jogar/index.html" target="_blank" rel="noopener">Abrir em nova aba ↗</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== CAR DETAIL MODAL ==================== -->
   <div class="modal" id="car-modal" role="dialog" aria-modal="true" aria-labelledby="modal-car-name" hidden>
     <div class="modal-backdrop" data-close-modal></div>
-    <div class="modal-box">
-      <button type="button" class="modal-close" data-close-modal aria-label="Fechar detalhes">✕</button>
-      <div class="modal-media">
+    <div class="modal-card">
+      <button type="button" class="modal-x" data-close-modal aria-label="Fechar">✕</button>
+      <div class="modal-car-photo">
         <img id="modal-car-img" src="" alt="">
-        <span class="modal-badge" id="modal-car-badge"></span>
       </div>
-      <div class="modal-info">
+      <div class="modal-car-info">
         <span class="modal-brand" id="modal-car-brand"></span>
         <h3 id="modal-car-name"></h3>
         <p id="modal-car-lore"></p>
-        <div class="modal-specs-grid" id="modal-specs-grid"></div>
-        <div class="modal-actions">
-          <button type="button" class="cta-primary" id="modal-play-btn">▶ CORRER COM ESTE CARRO</button>
-          <button type="button" class="cta-secondary" id="modal-hero-btn">DESTACAR NO HERO</button>
+        <div class="modal-specs" id="modal-specs-grid"></div>
+        <div class="modal-btns">
+          <button type="button" class="hero-btn-play" id="modal-play-btn">▶ CORRER NO NAVEGADOR</button>
+          <button type="button" class="hero-btn-dl" id="modal-hero-btn">VER NO HERO</button>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- SCENE LIGHTBOX MODAL -->
-  <div class="modal modal-lightbox" id="lightbox-modal" role="dialog" aria-modal="true" aria-label="Visualização da cena" hidden>
+  <!-- ==================== LIGHTBOX MODAL ==================== -->
+  <div class="modal" id="lightbox-modal" role="dialog" aria-modal="true" aria-label="Visualizar imagem" hidden>
     <div class="modal-backdrop" data-close-lightbox></div>
-    <div class="lightbox-inner">
-      <button type="button" class="modal-close" data-close-lightbox aria-label="Fechar imagem">✕</button>
+    <div class="lightbox-wrap">
+      <button type="button" class="modal-x" data-close-lightbox aria-label="Fechar">✕</button>
       <img id="lightbox-img" src="" alt="">
       <p id="lightbox-caption"></p>
     </div>
