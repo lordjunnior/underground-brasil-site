@@ -8,6 +8,7 @@
       brandLabel: "CHEVROLET",
       shortName: "VECTRA B",
       model: "VECTRA B 2.2 16V",
+      heroImg: "assets/cars/hero_cutout_vectra.webp",
       cardImg: "assets/cars/card_vectra.webp",
       headline: ["FEITO PARA", "AS RUAS.", "NASCIDO EM", "SERRA NEGRA."],
       desc: "Suspensão articulada, rodas BBS e equilíbrio cirúrgico na reta do Posto Aurora. Carros nacionais de 2002 com física real em Godot 4.7.",
@@ -27,6 +28,7 @@
       brandLabel: "VOLKSWAGEN",
       shortName: "GOL GTi G2",
       model: "GOL GTi G2 AP 1.8",
+      heroImg: "assets/cars/hero_cutout_gol.webp",
       cardImg: "assets/cars/card_gol.webp",
       headline: ["LEVE NO PESO.", "BRUTAL NO", "CARACOL.", "CLÁSSICO AP."],
       desc: "Apenas 1.000 kg no asfalto úmido. O seu primeiro carro na campanha começa na Oficina do Davi e vira terror nas arrancadas de 800 m.",
@@ -46,6 +48,7 @@
       brandLabel: "FIAT",
       shortName: "MAREA TURBO",
       model: "MAREA TURBO 2.0 20V",
+      heroImg: "assets/cars/hero_cutout_marea.webp",
       cardImg: "assets/cars/card_marea.webp",
       headline: ["CINCO", "CILINDROS.", "RESPEITO NA", "RETA FINAL."],
       desc: "A perua sleeper do Nando cresce no final dos 800 metros com o famoso 2.0 20V turbo de cinco cilindros girando até 7.000 RPM.",
@@ -65,6 +68,7 @@
       brandLabel: "CHEVROLET",
       shortName: "OMEGA 4.1",
       model: "OMEGA CD 4.1",
+      heroImg: "assets/cars/hero_cutout_omega.webp",
       cardImg: "assets/cars/card_omega.webp",
       headline: ["SEIS EM LINHA.", "TRAÇÃO", "TRASEIRA.", "SEM PERDÃO."],
       desc: "O carro do Baiano arranca forte com 285 N·m de torque em baixa e diferencial blocante. O único tração traseira da frota principal.",
@@ -84,6 +88,7 @@
       brandLabel: "CHEVROLET",
       shortName: "ASTRA 2.0",
       model: "ASTRA G 2.0 16V",
+      heroImg: "assets/cars/hero_cutout_astra.webp",
       cardImg: "assets/cars/card_astra.webp",
       headline: ["FECHANDO O", "ESPAÇO.", "O RIVAL DO", "POSTO AURORA."],
       desc: "O hatch 2.0 16V que o Rato usa nas arrancadas. Suspensão articulada, relação curta e resposta imediata no turbo.",
@@ -103,6 +108,7 @@
       brandLabel: "HONDA",
       shortName: "CIVIC 1.6",
       model: "CIVIC EX 1.6 16V",
+      heroImg: "assets/cars/hero_cutout_civic.webp",
       cardImg: "assets/cars/card_civic.webp",
       headline: ["GIRO ALTO.", "PRECISÃO", "EM CADA", "MARCHA."],
       desc: "O sedan japonês do Tico gira até 7.200 RPM com baixíssima inércia de motor e 1.120 kg — feito para quem domina Q e E no limite.",
@@ -184,7 +190,7 @@
       heroHeadline.innerHTML = `${car.headline[0]}<br><em>${car.headline[1]}</em><br>${car.headline[2]}<br><em>${car.headline[3]}</em>`;
       heroDesc.textContent = car.desc;
 
-      heroImg.src = car.cardImg;
+      heroImg.src = car.heroImg;
       heroImg.alt = `${car.brandLabel} ${car.model}`;
 
       specDrive.textContent = car.drive;

@@ -58,7 +58,8 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   border-bottom-color: rgba(228, 163, 83, 0.25);
 }
 .topbar-inner {
-  width: min(100% - 3rem, 1380px);
+  width: 100%;
+  padding-inline: clamp(1.5rem, 4.2vw, 5rem);
   margin-inline: auto;
   display: flex; align-items: center; justify-content: space-between; gap: 1.5rem;
 }
@@ -117,40 +118,41 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 }
 .hero-bg-photo {
   width: 100%; height: 100%;
-  object-fit: cover; object-position: 12% 56%;
-  transform: scale(1.14); transform-origin: 18% 55%;
-  filter: brightness(0.64) contrast(1.14) saturate(0.92);
+  object-fit: cover; object-position: 50% 62%;
+  filter: brightness(0.68) contrast(1.12) saturate(0.92);
 }
 .hero-bg-scrim {
   position: absolute; inset: 0;
   background:
-    linear-gradient(90deg, rgba(6, 8, 12, 0.96) 0%, rgba(6, 8, 12, 0.86) 30%, rgba(6, 8, 12, 0.42) 56%, rgba(6, 8, 12, 0.28) 100%),
-    linear-gradient(180deg, rgba(6, 8, 12, 0.55) 0%, transparent 22%, rgba(6, 8, 12, 0.48) 72%, rgba(8, 10, 14, 0.98) 100%);
+    linear-gradient(90deg, rgba(5, 7, 11, 0.94) 0%, rgba(5, 7, 11, 0.78) 26%, rgba(5, 7, 11, 0.24) 52%, rgba(5, 7, 11, 0.14) 100%),
+    linear-gradient(180deg, rgba(5, 7, 11, 0.5) 0%, transparent 22%, rgba(5, 7, 11, 0.22) 74%, rgba(6, 8, 12, 0.96) 100%);
 }
 .hero-cursor-light {
   position: absolute; inset: 0;
-  background: radial-gradient(620px circle at 68% 54%, rgba(228, 163, 83, 0.22), transparent 65%);
+  background: radial-gradient(720px circle at 64% 58%, rgba(228, 163, 83, 0.22), transparent 65%);
   mix-blend-mode: screen;
 }
 
-/* Main Foreground Grid: Left Copy + Right HUGE 4K Front-Facing Car */
+/* Main Foreground Grid: Full-Viewport-Width Layout (No Cramped Island on 1920/2560px!) */
 .hero-main {
   position: relative; z-index: 2;
-  width: min(100% - 3rem, 1380px);
-  margin: auto;
-  display: grid; grid-template-columns: 0.78fr 1.22fr;
-  align-items: center; gap: 1rem;
-  padding: 1.2rem 0 .4rem;
+  width: 100%;
+  padding: 0 clamp(1.5rem, 4.5vw, 5.5rem);
+  margin: auto 0 0;
+  display: grid; grid-template-columns: minmax(340px, 0.68fr) 1.32fr;
+  align-items: end; gap: 0;
 }
 
 .hero-left {
   position: relative; z-index: 4;
+  align-self: center;
+  padding-bottom: 2.5rem;
   will-change: transform;
 }
 .hero-model-kicker {
   display: inline-flex; align-items: center; gap: .55rem;
   margin-bottom: .9rem;
-  font-family: var(--display); font-weight: 700; font-size: .72rem; letter-spacing: .18em;
+  font-family: var(--display); font-weight: 700; font-size: clamp(.72rem, .85vw, .88rem); letter-spacing: .18em;
   color: var(--sodium-bright);
   text-transform: uppercase;
 }
@@ -159,13 +161,13 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   background: var(--sodium); box-shadow: 0 0 14px var(--sodium);
 }
 .hero-headline {
-  margin: 0 0 1.2rem;
+  margin: 0 0 1.25rem;
   font-family: var(--heading); font-weight: 700; font-style: italic;
-  font-size: clamp(2.55rem, 4.9vw, 4.5rem);
-  line-height: .98; letter-spacing: .015em;
+  font-size: clamp(2.8rem, 4.9vw, 5.5rem);
+  line-height: .96; letter-spacing: .015em;
   text-transform: uppercase;
   color: #ffffff;
-  text-shadow: 0 10px 30px rgba(0, 0, 0, 0.65);
+  text-shadow: 0 10px 30px rgba(0, 0, 0, 0.72);
 }
 .hero-headline em {
   font-style: italic;
@@ -173,27 +175,27 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   -webkit-background-clip: text; background-clip: text; color: transparent;
 }
 .hero-desc {
-  margin: 0 0 1.7rem; max-width: 430px;
-  font-size: .95rem; line-height: 1.6; color: rgba(235, 240, 245, 0.78);
+  margin: 0 0 1.8rem; max-width: 480px;
+  font-size: clamp(.92rem, 1.05vw, 1.08rem); line-height: 1.6; color: rgba(235, 240, 245, 0.82);
 }
 
-.hero-actions { display: flex; align-items: center; flex-wrap: wrap; gap: .85rem; }
+.hero-actions { display: flex; align-items: center; flex-wrap: wrap; gap: .9rem; }
 .hero-btn-solid, .hero-btn-outline {
   display: inline-flex; align-items: center; justify-content: center; gap: .65rem;
-  padding: .88rem 1.55rem; border-radius: 3px;
-  font-family: var(--display); font-weight: 800; font-size: .74rem; letter-spacing: .14em;
+  padding: .92rem 1.7rem; border-radius: 3px;
+  font-family: var(--display); font-weight: 800; font-size: .76rem; letter-spacing: .14em;
   transition: transform .2s, box-shadow .2s, border-color .2s, background .2s;
   white-space: nowrap;
 }
 .hero-btn-solid {
   background: linear-gradient(135deg, #f3a13b, #d8781b);
   color: #0b0d11;
-  box-shadow: 0 8px 34px rgba(228, 139, 45, 0.5);
+  box-shadow: 0 8px 34px rgba(228, 139, 45, 0.52);
 }
-.hero-btn-solid:hover { transform: translateY(-2px); box-shadow: 0 12px 42px rgba(228, 139, 45, 0.74); }
+.hero-btn-solid:hover { transform: translateY(-2px); box-shadow: 0 12px 42px rgba(228, 139, 45, 0.78); }
 .hero-btn-outline {
-  background: rgba(10, 13, 18, 0.68);
-  border: 1px solid rgba(255, 255, 255, 0.32);
+  background: rgba(10, 13, 18, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.34);
   color: #ffffff; backdrop-filter: blur(8px);
 }
 .hero-btn-outline:hover { border-color: var(--sodium-bright); color: var(--sodium-bright); transform: translateY(-2px); }
@@ -202,54 +204,42 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   border: 1px solid currentColor; display: grid; place-items: center; font-size: .68rem;
 }
 
-/* HUGE 4K Front 3/4 Car Foreground */
+/* HUGE 4K TRUE TRANSPARENT CUTOUT CAR PLANTED LOW ON THE WET ASPHALT */
 .hero-right {
   position: relative; z-index: 3;
-  display: flex; align-items: center; justify-content: center;
+  display: flex; align-items: flex-end; justify-content: flex-end;
   margin-left: -6%;
+  padding-bottom: .4rem;
 }
 .hero-car-stage {
   position: relative;
-  width: 100%; max-width: 1000px;
-  aspect-ratio: 16 / 9.2;
-  display: grid; place-items: center;
+  width: clamp(540px, 58vw, 1320px);
+  display: flex; align-items: flex-end; justify-content: center;
   will-change: transform;
   transform-style: preserve-3d;
 }
-.hero-car-aura {
-  position: absolute; inset: 8% 6%;
-  background: radial-gradient(ellipse 65% 55% at 50% 56%, rgba(228, 163, 83, 0.28), rgba(14, 18, 25, 0) 72%);
-  filter: blur(22px); pointer-events: none;
-}
 .hero-car-img {
   position: relative; z-index: 2;
-  width: 100%; height: 100%;
-  object-fit: cover;
-  /* Multi-layer feathered edge mask so ALL 4 borders dissolve 100% invisibly into the street */
-  -webkit-mask-image:
-    radial-gradient(ellipse 64% 60% at 50% 52%, #000 50%, rgba(0, 0, 0, 0.72) 68%, transparent 90%),
-    linear-gradient(180deg, transparent 0%, #000 18%, #000 72%, transparent 96%);
-  -webkit-mask-composite: source-in;
-  mask-image:
-    radial-gradient(ellipse 64% 60% at 50% 52%, #000 50%, rgba(0, 0, 0, 0.72) 68%, transparent 90%),
-    linear-gradient(180deg, transparent 0%, #000 18%, #000 72%, transparent 96%);
-  mask-composite: intersect;
-  filter: contrast(1.06) saturate(1.08) drop-shadow(0 24px 36px rgba(0, 0, 0, 0.88));
+  width: 100%; height: auto;
+  max-height: 64svh;
+  object-fit: contain;
+  filter: contrast(1.06) saturate(1.06) drop-shadow(0 28px 26px rgba(0, 0, 0, 0.88));
   transition: opacity .34s ease, transform .42s cubic-bezier(.22, .61, .36, 1);
 }
-.hero-car-img.is-switching { opacity: 0; transform: translateX(48px) scale(0.95); }
+.hero-car-img.is-switching { opacity: 0; transform: translateX(52px) scale(0.96); }
 .hero-ground-shadow {
-  position: absolute; bottom: 7%; left: 10%; right: 10%; height: 34px; z-index: 1;
-  background: radial-gradient(ellipse at 50% 50%, rgba(0, 0, 0, 0.92), transparent 72%);
-  filter: blur(10px); pointer-events: none;
+  position: absolute; bottom: -2%; left: 6%; right: 6%; height: 18%; z-index: 1;
+  background: radial-gradient(ellipse 52% 50% at 50% 50%, rgba(0, 0, 0, 0.94) 0%, rgba(0, 0, 0, 0.65) 48%, transparent 78%);
+  filter: blur(12px); pointer-events: none;
 }
 
-/* Bottom Hero Stack: Model Selector + 5-Column Horizontal Telemetry Bar */
+/* Bottom Hero Stack: Edge-to-Edge Model Selector + 5-Column Horizontal Telemetry Bar */
 .hero-bottom-stack {
   position: relative; z-index: 5;
-  width: min(100% - 3rem, 1380px);
-  margin: .4rem auto 0;
-  display: flex; flex-direction: column; gap: .7rem;
+  width: 100%;
+  padding-inline: clamp(1.5rem, 4.5vw, 5.5rem);
+  margin: .3rem auto 0;
+  display: flex; flex-direction: column; gap: .65rem;
 }
 
 .hero-switcher {
