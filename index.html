@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Orbitron:wght@600;700;800;900&display=swap" rel="stylesheet">
   <link rel="preload" as="image" href="assets/logo.webp">
-  <link rel="preload" as="image" href="assets/cars/hero_scene_marea.webp">
+  <link rel="preload" as="image" href="assets/cars/gearhead_marea.webp">
   <link rel="stylesheet" href="site.css">
 </head>
 <body id="topo">
@@ -44,16 +44,16 @@
   </header>
 
   <main id="conteudo">
-    <!-- ==================== BAND 1: FULL-BLEED GEARHEAD HERO (EXACT MOCKUP LAYOUT) ==================== -->
-    <section id="showroom" class="hero is-fullscene" aria-label="Underground Brasil: Lendas do Asfalto">
-      <!-- Full-bleed background scene layer (100% edge-to-edge with 60fps mouse + scroll parallax) -->
+    <!-- ==================== BAND 1: FULL-BLEED GEARHEAD HERO (ZERO BLACK FADE ON LEFT) ==================== -->
+    <section id="showroom" class="hero" aria-label="Underground Brasil: Lendas do Asfalto">
+      <!-- Full-bleed 4K gearhead pit-lane photo (edge-to-edge with 60fps mouse + scroll parallax) -->
       <div class="hero-bg-layer" id="hero-bg-layer" aria-hidden="true">
-        <img id="hero-bg-photo" class="hero-bg-photo" src="assets/cars/hero_scene_marea.webp" width="1344" height="756" alt="" fetchpriority="high">
-        <div class="hero-bg-scrim" id="hero-bg-scrim"></div>
+        <img id="hero-bg-photo" class="hero-bg-photo" src="assets/cars/gearhead_marea.webp" width="1920" height="1080" alt="Fiat Marea Weekend Turbo gearhead na pista molhada" fetchpriority="high">
+        <div class="hero-bg-scrim"></div>
         <div class="hero-cursor-light" id="hero-cursor-light"></div>
       </div>
 
-      <!-- Main Hero Content: Giant Official Logo + Dual Action Buttons (Left) + Foreground Car Cutout for Street Slides (Right) -->
+      <!-- Main Hero Content: Giant Official Logo + Dual Action Buttons Over Open Wet Track & Dusk Sky -->
       <div class="hero-main">
         <div class="hero-left" id="hero-parallax-text">
           <div class="hero-logo-wrap">
@@ -81,14 +81,6 @@
                 <small>ONLINE · SEM DOWNLOAD</small>
               </span>
             </button>
-          </div>
-        </div>
-
-        <!-- Foreground 4K Transparent Cutout Stage (shown on street cutout slides 02–06; hidden on full-bleed scene 01) -->
-        <div class="hero-right" id="hero-cutout-zone" hidden>
-          <div class="hero-car-stage" id="hero-parallax-car">
-            <div class="hero-ground-shadow" aria-hidden="true"></div>
-            <img id="hero-car-img" class="hero-car-img" src="assets/cars/hero_cutout_vectra.webp" width="1600" height="900" alt="Carro preparado Underground Brasil">
           </div>
         </div>
       </div>

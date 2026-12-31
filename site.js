@@ -8,9 +8,8 @@
       brandLabel: "FIAT",
       shortName: "MAREA TURBO",
       model: "MAREA WEEKEND TURBO 2.0 20V",
-      buildTag: "FIAT MAREA WEEKEND TURBO · INTERCOOLER FRONTAL & SPLITTER CARBONO",
-      fullScene: "assets/cars/hero_scene_marea.webp",
-      heroImg: "assets/cars/hero_cutout_marea.webp",
+      buildTag: "FIAT MAREA WEEKEND TURBO · FMIC + SPLITTER CARBONO + COILOVERS",
+      heroScene: "assets/cars/gearhead_marea.webp",
       cardImg: "assets/cars/card_marea.webp",
       zero100: "4,2s",
       vmax: "295",
@@ -23,7 +22,7 @@
       mass: "1.310 KG",
       kit: "STAGE ARRANCADA",
       tags: ["turbo"],
-      lore: "A perua sleeper 5 cilindros preparada de rua com intercooler frontal exposto, mangueiras de silicone, splitter em carbono, pinos de capô e suspensão coilover. Temida nos 800 metros do Posto Aurora."
+      lore: "A perua sleeper 5 cilindros preparada de rua com intercooler frontal exposto, mangueiras de silicone azul, splitter em carbono com tirantes, pinos de capô, rodas 10 raios grafite e pinças Brembo."
     },
     {
       id: "vectra",
@@ -31,22 +30,21 @@
       brandLabel: "CHEVROLET",
       shortName: "VECTRA B",
       model: "VECTRA B 2.2 16V TURBO",
-      buildTag: "CHEVROLET VECTRA B · RODAS BBS & SUSPENSÃO ARTICULADA",
-      fullScene: null,
-      heroImg: "assets/cars/hero_cutout_vectra.webp",
+      buildTag: "CHEVROLET VECTRA B · BBS LM TALA LARGA + FMIC + SPLITTER CARBONO",
+      heroScene: "assets/cars/gearhead_vectra.webp",
       cardImg: "assets/cars/card_vectra.webp",
-      zero100: "4,9s",
-      vmax: "272",
-      torqueKgfm: "54 KGFM",
-      powerCv: "480",
-      rpm: "7.100",
+      zero100: "4,6s",
+      vmax: "278",
+      torqueKgfm: "56 KGFM",
+      powerCv: "510",
+      rpm: "7.200",
       drive: "FWD",
       driveLabel: "DIANTEIRA FWD",
-      engine: "2.2 16V TURBO",
+      engine: "2.2 16V TURBO FORJADO",
       mass: "1.335 KG",
       kit: "STAGE TURBO",
       tags: ["street", "turbo"],
-      lore: "O Vectra B CD 2.2 16V carrega as marcas de quem dominou a Rua das Oficinas. Suspensão articulada completa, rodas BBS e preparação turbo na Oficina do Davi."
+      lore: "Vectra B CD 2.2 16V montado no padrão gearhead: intercooler frontal exposto, splitter de carbono, faróis fumê, BBS LM deep-dish com freios Brembo e suspensão articulada."
     },
     {
       id: "gol",
@@ -54,22 +52,21 @@
       brandLabel: "VOLKSWAGEN",
       shortName: "GOL GTi G2",
       model: "GOL GTi G2 AP 1.8 TURBO",
-      buildTag: "VOLKSWAGEN GOL GTi G2 · AP 1.8 FORJADO + BOV HKS",
-      fullScene: null,
-      heroImg: "assets/cars/hero_cutout_gol.webp",
+      buildTag: "VOLKSWAGEN GOL GTi G2 · AP 1.8 FORJADO + TE37 BRONZE + BOV HKS",
+      heroScene: "assets/cars/gearhead_gol.webp",
       cardImg: "assets/cars/card_gol.webp",
-      zero100: "4,4s",
-      vmax: "268",
-      torqueKgfm: "58 KGFM",
-      powerCv: "520",
-      rpm: "7.400",
+      zero100: "4,1s",
+      vmax: "274",
+      torqueKgfm: "60 KGFM",
+      powerCv: "540",
+      rpm: "7.500",
       drive: "FWD",
       driveLabel: "DIANTEIRA FWD",
       engine: "AP 1.8 FORJADO TURBO",
       mass: "1.000 KG",
       kit: "AP TURBO BOV",
       tags: ["street", "turbo"],
-      lore: "Apenas 1.000 kg no asfalto úmido com quatro opções reais de válvula de alívio (HKS, TiAL, DV e sem válvula). O primeiro carro da campanha que vira terror nas arrancadas."
+      lore: "Apenas 1.000 kg no asfalto molhado com intercooler frontal gigante, splitter em carbono, TE37 bronze, freios Brembo e quatro opções de válvula de alívio (HKS, TiAL, DV e sem válvula)."
     },
     {
       id: "omega",
@@ -77,22 +74,21 @@
       brandLabel: "CHEVROLET",
       shortName: "OMEGA 4.1",
       model: "OMEGA CD 4.1 TURBO",
-      buildTag: "CHEVROLET OMEGA CD 4.1 · SEIS EM LINHA TRAÇÃO TRASEIRA",
-      fullScene: null,
-      heroImg: "assets/cars/hero_cutout_omega.webp",
+      buildTag: "CHEVROLET OMEGA CD 4.1 · 6 CILINDROS TURBO TRAÇÃO TRASEIRA",
+      heroScene: "assets/cars/gearhead_omega.webp",
       cardImg: "assets/cars/card_omega.webp",
-      zero100: "4,5s",
-      vmax: "284",
-      torqueKgfm: "74 KGFM",
-      powerCv: "590",
-      rpm: "6.400",
+      zero100: "4,0s",
+      vmax: "292",
+      torqueKgfm: "78 KGFM",
+      powerCv: "620",
+      rpm: "6.500",
       drive: "RWD",
       driveLabel: "TRASEIRA RWD",
       engine: "4.1 6 CILINDROS TURBO",
       mass: "1.440 KG",
       kit: "BLOCANTE + TURBO",
       tags: ["street"],
-      lore: "O executivo brutal de tração traseira com diferencial blocante e torque avassalador de seis cilindros em linha para largadas pesadas no Posto Aurora."
+      lore: "O executivo preto espelhado de tração traseira com intercooler frontal, pinos de capô, diferencial blocante e 78 kgfm de torque bruto de seis cilindros em linha."
     },
     {
       id: "astra",
@@ -100,22 +96,21 @@
       brandLabel: "CHEVROLET",
       shortName: "ASTRA 2.0",
       model: "ASTRA G 2.0 16V TURBO",
-      buildTag: "CHEVROLET ASTRA G · CARRO DO RATO · STAGE TURBO",
-      fullScene: null,
-      heroImg: "assets/cars/hero_cutout_astra.webp",
+      buildTag: "CHEVROLET ASTRA G · ESCAPE LATERAL + FMIC + CARRO DO RATO",
+      heroScene: "assets/cars/gearhead_astra.webp",
       cardImg: "assets/cars/card_astra.webp",
-      zero100: "4,8s",
-      vmax: "270",
-      torqueKgfm: "52 KGFM",
-      powerCv: "460",
-      rpm: "7.000",
+      zero100: "4,5s",
+      vmax: "276",
+      torqueKgfm: "55 KGFM",
+      powerCv: "490",
+      rpm: "7.200",
       drive: "FWD",
       driveLabel: "DIANTEIRA FWD",
       engine: "2.0 16V TURBO",
       mass: "1.190 KG",
       kit: "TURBO RATO",
       tags: ["street", "turbo"],
-      lore: "Com 1.190 kg, relação curta e suspensão totalmente articulada, o Astra G 2.0 16V preparado é a máquina de referência nas disputas lado a lado contra o Rato."
+      lore: "O hatch preparado do Rato com escapamento lateral, intercooler frontal exposto, splitter de carbono, suspensão articulada e resposta imediata nos 800 metros."
     },
     {
       id: "civic",
@@ -123,24 +118,26 @@
       brandLabel: "HONDA",
       shortName: "CIVIC 1.6",
       model: "CIVIC EX 1.6 16V TURBO",
-      buildTag: "HONDA CIVIC EK · VTEC TURBO DE ALTA ROTAÇÃO",
-      fullScene: null,
-      heroImg: "assets/cars/hero_cutout_civic.webp",
+      buildTag: "HONDA CIVIC EK · CAPÔ CARBONO + TE37 BRONZE + VTEC TURBO",
+      heroScene: "assets/cars/gearhead_civic.webp",
       cardImg: "assets/cars/card_civic.webp",
-      zero100: "5,0s",
-      vmax: "264",
-      torqueKgfm: "44 KGFM",
-      powerCv: "430",
-      rpm: "8.200",
+      zero100: "4,7s",
+      vmax: "270",
+      torqueKgfm: "46 KGFM",
+      powerCv: "450",
+      rpm: "8.400",
       drive: "FWD",
       driveLabel: "DIANTEIRA FWD",
       engine: "1.6 16V VTEC TURBO",
       mass: "1.120 KG",
       kit: "TURBO ALTA",
       tags: ["street", "turbo"],
-      lore: "Leve, ágil e com o maior limite de giro da frota. Feito para quem domina trocas manuais no limite nas teclas Q e E."
+      lore: "Civic EK montado no padrão JDM/Brasil: capô ventilado em fibra de carbono, intercooler frontal gigante, TE37 bronze, freios Brembo e corte lá em cima nos 8.400 RPM."
     }
   ];
+
+  // Preload all 6 4K gearhead scenes so switching is instantaneous
+  CARS.forEach((c) => { const pre = new Image(); pre.src = c.heroScene; });
 
   let heroIndex = 0;
   let activeBrand = "all";
@@ -156,9 +153,6 @@
   const heroBgPhoto = document.getElementById("hero-bg-photo");
   const heroCursorLight = document.getElementById("hero-cursor-light");
   const heroTextLayer = document.getElementById("hero-parallax-text");
-  const heroCarLayer = document.getElementById("hero-parallax-car");
-  const heroCutoutZone = document.getElementById("hero-cutout-zone");
-  const heroImg = document.getElementById("hero-car-img");
   const heroBuildTag = document.getElementById("hero-build-tag");
   const modelBtnsWrap = document.getElementById("hero-model-buttons");
 
@@ -207,19 +201,8 @@
       specTorque.textContent = car.torqueKgfm;
       specPower.textContent = car.powerCv;
       specRpm.textContent = car.rpm;
-
-      if (car.fullScene) {
-        heroSection.classList.add("is-fullscene");
-        heroCutoutZone.hidden = true;
-        heroBgPhoto.src = car.fullScene;
-      } else {
-        heroSection.classList.remove("is-fullscene");
-        heroBgPhoto.src = "assets/hero-street.webp";
-        heroCutoutZone.hidden = false;
-        heroImg.src = car.heroImg;
-        heroImg.alt = `${car.brandLabel} ${car.model}`;
-      }
-
+      heroBgPhoto.src = car.heroScene;
+      heroBgPhoto.alt = `${car.brandLabel} ${car.model} preparado na pista molhada`;
       renderModelButtons();
     };
 
@@ -230,14 +213,10 @@
     }
 
     heroBgPhoto.classList.add("is-fading");
-    heroImg.classList.add("is-switching");
     window.setTimeout(() => {
       applyData();
-      requestAnimationFrame(() => {
-        heroBgPhoto.classList.remove("is-fading");
-        heroImg.classList.remove("is-switching");
-      });
-    }, 170);
+      requestAnimationFrame(() => heroBgPhoto.classList.remove("is-fading"));
+    }, 140);
     resetAutoCycle();
   }
 
@@ -248,7 +227,7 @@
   switcherEl.addEventListener("pointerenter", () => { heroHovered = true; heroSection.classList.add("is-paused"); });
   switcherEl.addEventListener("pointerleave", () => { heroHovered = false; heroSection.classList.remove("is-paused"); });
 
-  // ==================== SMOOTH 60FPS MOUSE + SCROLL 3D PARALLAX ====================
+  // ==================== SMOOTH 60FPS MOUSE + SCROLL PARALLAX ====================
   const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   let targetX = 0, targetY = 0;
   let curX = 0, curY = 0;
@@ -261,7 +240,7 @@
       const py = (e.clientY - rect.top) / rect.height;
       targetX = (px - 0.5) * 2;
       targetY = (py - 0.5) * 2;
-      heroCursorLight.style.background = `radial-gradient(660px circle at ${(px * 100).toFixed(1)}% ${(py * 100).toFixed(1)}%, rgba(243, 108, 29, 0.24), transparent 62%)`;
+      heroCursorLight.style.background = `radial-gradient(660px circle at ${(px * 100).toFixed(1)}% ${(py * 100).toFixed(1)}%, rgba(243, 108, 29, 0.2), transparent 62%)`;
     });
 
     heroSection.addEventListener("pointerleave", () => {
@@ -276,11 +255,8 @@
       curScroll += (sy - curScroll) * 0.14;
 
       const sClamp = Math.min(curScroll, 900);
-      heroBgLayer.style.transform = `translate3d(${(-curX * 18).toFixed(1)}px, ${(-curY * 12 + sClamp * 0.18).toFixed(1)}px, 0) scale(${(1.04 + sClamp * 0.00016).toFixed(4)})`;
-      if (!heroCutoutZone.hidden) {
-        heroCarLayer.style.transform = `translate3d(${(curX * 28).toFixed(1)}px, ${(curY * 14 + sClamp * 0.08).toFixed(1)}px, 0) rotateY(${(curX * -4.8).toFixed(2)}deg) rotateX(${(curY * 2.8).toFixed(2)}deg)`;
-      }
-      heroTextLayer.style.transform = `translate3d(${(curX * 10).toFixed(1)}px, ${(curY * 8 + sClamp * 0.1).toFixed(1)}px, 0)`;
+      heroBgLayer.style.transform = `translate3d(${(-curX * 22).toFixed(1)}px, ${(-curY * 14 + sClamp * 0.2).toFixed(1)}px, 0) scale(${(1.045 + sClamp * 0.00018).toFixed(4)})`;
+      heroTextLayer.style.transform = `translate3d(${(curX * 14).toFixed(1)}px, ${(curY * 10 + sClamp * 0.1).toFixed(1)}px, 0)`;
 
       requestAnimationFrame(animateParallax);
     }
@@ -291,7 +267,6 @@
     navbar.classList.toggle("is-scrolled", window.scrollY > 24);
   }, { passive: true });
 
-  // Swipe on mobile
   let touchX = 0;
   heroSection.addEventListener("touchstart", (e) => { touchX = e.touches[0].clientX; }, { passive: true });
   heroSection.addEventListener("touchend", (e) => {
@@ -338,7 +313,7 @@
       <article class="showroom-card" data-car-id="${car.id}">
         <div class="showroom-card-inner">
           <div class="showroom-photo-wrap">
-            <img src="${car.cardImg}" width="1280" height="720" loading="lazy" alt="${car.brandLabel} ${car.model}">
+            <img src="${car.cardImg}" width="1120" height="672" decoding="async" alt="${car.brandLabel} ${car.model}">
           </div>
           <span class="showroom-brand">${car.brandLabel}</span>
           <h3 class="showroom-model">${car.model}</h3>
@@ -471,7 +446,7 @@
     const car = CARS.find((c) => c.id === id);
     if (!car) return;
     modalCarId = id;
-    document.getElementById("modal-car-img").src = car.cardImg;
+    document.getElementById("modal-car-img").src = car.heroScene;
     document.getElementById("modal-car-img").alt = `${car.brandLabel} ${car.model}`;
     document.getElementById("modal-car-brand").textContent = car.brandLabel;
     document.getElementById("modal-car-name").textContent = car.model;
