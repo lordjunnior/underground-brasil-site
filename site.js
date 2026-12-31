@@ -466,6 +466,14 @@
     document.body.style.overflow = "";
   }
   carModal.querySelectorAll("[data-close-modal]").forEach((el) => el.addEventListener("click", closeCarModal));
+  const modal3dBtn = document.getElementById("modal-3d-btn");
+  if (modal3dBtn) {
+    modal3dBtn.addEventListener("click", () => {
+      const id = modalCarId;
+      closeCarModal();
+      if (typeof window.openOficina3D === "function") window.openOficina3D(id);
+    });
+  }
   document.getElementById("modal-hero-btn").addEventListener("click", () => {
     const idx = CARS.findIndex((c) => c.id === modalCarId);
     closeCarModal();

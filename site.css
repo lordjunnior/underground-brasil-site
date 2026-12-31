@@ -666,8 +666,168 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .lightbox-wrap img { max-height: 82vh; width: auto; margin-inline: auto; border: 1px solid var(--chrome); }
 .lightbox-wrap p { margin: .85rem 0 0; font-size: .84rem; color: #ffffff; }
 
+/* ==================== BAND 3.5: INTERACTIVE 3D GARAGE (THREE.JS) ==================== */
+.oficina3d-car-tabs {
+  display: flex; align-items: center; flex-wrap: wrap; gap: .45rem;
+}
+.oficina3d-shell {
+  display: grid; grid-template-columns: 1.55fr .92fr; gap: 1.35rem;
+  align-items: stretch;
+}
+.oficina3d-stage {
+  position: relative;
+  min-height: 540px;
+  border-radius: 14px;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 50% 42%, #131924 0%, #070a10 100%);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 26px 70px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+.oficina3d-canvas-wrap {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  cursor: grab;
+}
+.oficina3d-canvas-wrap:active { cursor: grabbing; }
+.oficina3d-canvas-wrap canvas { width: 100% !important; height: 100% !important; display: block; }
+
+.oficina3d-hud-top {
+  position: absolute; top: 1rem; left: 1.15rem; right: 1.15rem; z-index: 4;
+  display: flex; align-items: flex-start; justify-content: space-between; gap: .8rem; flex-wrap: wrap;
+  pointer-events: none;
+}
+.oficina3d-car-badge {
+  display: flex; flex-direction: column;
+  padding: .55rem .9rem; border-radius: 8px;
+  background: rgba(8, 10, 14, 0.76);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(10px);
+}
+.oficina3d-car-badge strong {
+  font-family: var(--display); font-weight: 800; font-size: .86rem; letter-spacing: .08em; color: #ffffff;
+}
+.oficina3d-car-badge span {
+  font-family: var(--heading); font-weight: 600; font-size: .66rem; letter-spacing: .14em; color: var(--sodium-bright);
+}
+.oficina3d-quick-toggles { display: flex; gap: .45rem; pointer-events: auto; }
+.o3d-mini-btn {
+  padding: .46rem .82rem; border-radius: 6px;
+  background: rgba(8, 10, 14, 0.8);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  font-family: var(--heading); font-weight: 700; font-size: .68rem; letter-spacing: .1em;
+  color: rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(8px);
+  transition: border-color .2s, color .2s, background .2s, box-shadow .2s;
+}
+.o3d-mini-btn:hover { color: #ffffff; border-color: rgba(243, 108, 29, 0.7); }
+.o3d-mini-btn.is-active {
+  background: rgba(243, 108, 29, 0.22);
+  border-color: var(--sodium);
+  color: #ffffff;
+  box-shadow: 0 0 18px rgba(243, 108, 29, 0.3);
+}
+
+.oficina3d-hud-bottom {
+  position: absolute; bottom: .95rem; left: 1.15rem; right: 1.15rem; z-index: 4;
+  display: flex; align-items: center; justify-content: space-between; gap: .8rem; flex-wrap: wrap;
+  pointer-events: none;
+}
+.o3d-cam-bar { display: flex; gap: .38rem; flex-wrap: wrap; pointer-events: auto; }
+.o3d-cam-btn {
+  padding: .4rem .78rem; border-radius: 6px;
+  background: rgba(8, 10, 14, 0.8);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  font-family: var(--heading); font-weight: 700; font-size: .68rem; letter-spacing: .1em;
+  color: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(8px);
+  transition: all .2s;
+}
+.o3d-cam-btn:hover { color: #ffffff; border-color: rgba(255, 255, 255, 0.4); }
+.o3d-cam-btn.is-active {
+  background: linear-gradient(180deg, #f77824, #d84d0c);
+  border-color: rgba(255, 200, 130, 0.6);
+  color: #ffffff;
+}
+.o3d-hint {
+  font-family: var(--heading); font-size: .64rem; letter-spacing: .14em;
+  color: rgba(255, 255, 255, 0.56);
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.9);
+}
+
+.oficina3d-loading {
+  position: absolute; inset: 0; z-index: 5;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .85rem;
+  background: rgba(7, 10, 16, 0.78); backdrop-filter: blur(6px);
+  font-family: var(--heading); font-size: .8rem; letter-spacing: .14em; color: rgba(255, 255, 255, 0.88);
+}
+.oficina3d-loading[hidden] { display: none; }
+.o3d-spinner {
+  width: 38px; height: 38px; border-radius: 50%;
+  border: 3px solid rgba(255, 255, 255, 0.14);
+  border-top-color: var(--sodium);
+  animation: o3dSpin .8s linear infinite;
+}
+@keyframes o3dSpin { to { transform: rotate(360deg); } }
+
+.oficina3d-panel {
+  display: flex; flex-direction: column; gap: 1.05rem;
+  padding: 1.35rem 1.35rem 1.25rem;
+  border-radius: 14px;
+  background: linear-gradient(160deg, #161b24 0%, #0d1118 100%);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 22px 56px rgba(0, 0, 0, 0.6);
+}
+.o3d-group { display: flex; flex-direction: column; gap: .55rem; }
+.o3d-label {
+  font-family: var(--display); font-weight: 700; font-size: .68rem; letter-spacing: .16em;
+  color: rgba(255, 255, 255, 0.82);
+  display: flex; align-items: center; gap: .5rem;
+}
+.o3d-label span { color: var(--sodium); }
+
+.o3d-swatches {
+  display: grid; grid-template-columns: repeat(8, 1fr); gap: .45rem;
+}
+.o3d-swatch {
+  aspect-ratio: 1; border-radius: 8px;
+  background: radial-gradient(circle at 30% 28%, rgba(255, 255, 255, 0.5), transparent 55%), var(--sw);
+  border: 2px solid rgba(255, 255, 255, 0.22);
+  box-shadow: inset 0 -4px 8px rgba(0, 0, 0, 0.45);
+  transition: transform .18s, border-color .18s, box-shadow .18s;
+}
+.o3d-swatch:hover { transform: scale(1.1); border-color: #ffffff; }
+.o3d-swatch.is-active {
+  border-color: #ffffff;
+  box-shadow: 0 0 0 2px var(--sodium), 0 0 18px rgba(243, 108, 29, 0.65);
+  transform: scale(1.08);
+}
+
+.o3d-btn-row { display: grid; gap: .42rem; }
+.o3d-row-2 { grid-template-columns: repeat(2, 1fr); }
+.o3d-row-3 { grid-template-columns: repeat(3, 1fr); }
+.o3d-row-5 { grid-template-columns: repeat(5, 1fr); }
+
+.o3d-opt-btn {
+  padding: .52rem .42rem; border-radius: 6px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  font-family: var(--heading); font-weight: 700; font-size: .68rem; letter-spacing: .07em;
+  color: rgba(255, 255, 255, 0.72);
+  transition: all .18s;
+  text-align: center;
+}
+.o3d-opt-btn:hover { color: #ffffff; border-color: rgba(243, 108, 29, 0.55); background: rgba(255, 255, 255, 0.08); }
+.o3d-opt-btn.is-active {
+  background: rgba(243, 108, 29, 0.22);
+  border-color: var(--sodium);
+  color: #ffffff;
+  box-shadow: 0 0 14px rgba(243, 108, 29, 0.28);
+}
+.o3d-panel-cta { margin-top: auto; padding-top: .35rem; }
+
 /* ==================== RESPONSIVE ==================== */
 @media (max-width: 1100px) {
+  .oficina3d-shell { grid-template-columns: 1fr; }
+  .oficina3d-stage { min-height: 440px; }
   .hero-main { grid-template-columns: 1fr; padding-top: .5rem; }
   .hero-right { margin-left: 0; }
   .hero-switcher { justify-content: center; }

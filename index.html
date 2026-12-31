@@ -17,6 +17,13 @@
   <link rel="preload" as="image" href="assets/logo.webp">
   <link rel="preload" as="image" href="assets/cars/gearhead_marea.webp">
   <link rel="stylesheet" href="site.css">
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "./assets/vendor/three/three.module.min.js"
+    }
+  }
+  </script>
 </head>
 <body id="topo">
   <a class="skip" href="#conteudo">Ir para o conteúdo</a>
@@ -30,7 +37,7 @@
         <a href="#showroom" class="is-current">INÍCIO</a>
         <a href="#frota">CARROS</a>
         <a href="#montadoras">DESEMPENHO</a>
-        <a href="#oficina">OFICINA</a>
+        <a href="#oficina-3d">OFICINA 3D</a>
         <a href="#jogar">GALERIA</a>
         <a href="#rodape">SOBRE</a>
       </nav>
@@ -325,6 +332,125 @@
       <div class="catalog-grid" id="fleet-grid"></div>
     </section>
 
+    <!-- FULL-WIDTH PRECISION TELEMETRY RULER DIVIDER -->
+    <div class="ruler-divider" aria-hidden="true"></div>
+
+    <!-- ==================== BAND 3.5: INTERACTIVE 3D GARAGE CONFIGURATOR (THREE.JS REAL GAME GLBS) ==================== -->
+    <section id="oficina-3d" class="section-block container oficina3d-section" aria-label="Oficina 3D Interativa">
+      <div class="band-header">
+        <div class="band-title">
+          <span class="band-bar" aria-hidden="true"></span>
+          <h2><strong>OFICINA 3D</strong> INTERATIVA</h2>
+        </div>
+        <div class="oficina3d-car-tabs" role="tablist" aria-label="Selecionar carro 3D">
+          <button type="button" class="tab-pill is-active" data-3d-car="marea">MAREA TURBO</button>
+          <button type="button" class="tab-pill" data-3d-car="vectra">VECTRA B</button>
+          <button type="button" class="tab-pill" data-3d-car="gol">GOL GTi G2</button>
+          <button type="button" class="tab-pill" data-3d-car="omega">OMEGA 4.1</button>
+          <button type="button" class="tab-pill" data-3d-car="astra">ASTRA 2.0</button>
+          <button type="button" class="tab-pill" data-3d-car="civic">CIVIC 1.6</button>
+        </div>
+      </div>
+
+      <div class="oficina3d-shell">
+        <!-- Left: Live 3D WebGL2 Stage -->
+        <div class="oficina3d-stage">
+          <div class="oficina3d-hud-top">
+            <div class="oficina3d-car-badge">
+              <strong id="oficina3d-car-title">FIAT MAREA WEEKEND TURBO</strong>
+              <span id="oficina3d-car-sub">2.0 20V 5 CILINDROS · STAGE GEARHEAD</span>
+            </div>
+            <div class="oficina3d-quick-toggles">
+              <button type="button" class="o3d-mini-btn is-active" id="oficina3d-lights-btn">FARÓIS: LIGADOS</button>
+              <button type="button" class="o3d-mini-btn is-active" id="oficina3d-spin-btn">GIRO 360°: ON</button>
+            </div>
+          </div>
+
+          <div class="oficina3d-canvas-wrap" id="oficina3d-canvas-wrap"></div>
+
+          <div class="oficina3d-loading" id="oficina3d-loading">
+            <div class="o3d-spinner" aria-hidden="true"></div>
+            <span id="oficina3d-loading-text">Preparando Oficina 3D...</span>
+          </div>
+
+          <div class="oficina3d-hud-bottom">
+            <div class="o3d-cam-bar" role="group" aria-label="Ângulos de câmera">
+              <button type="button" class="o3d-cam-btn is-active" data-3d-cam="hero">3/4 CLÁSSICO</button>
+              <button type="button" class="o3d-cam-btn" data-3d-cam="front">FRENTE</button>
+              <button type="button" class="o3d-cam-btn" data-3d-cam="side">PERFIL</button>
+              <button type="button" class="o3d-cam-btn" data-3d-cam="rear">TRASEIRA</button>
+            </div>
+            <span class="o3d-hint">ARRASTE PARA GIRAR 360° · SCROLL PARA ZOOM</span>
+          </div>
+        </div>
+
+        <!-- Right: Gearhead Customization Panel -->
+        <aside class="oficina3d-panel" aria-label="Controles de personalização 3D">
+          <div class="o3d-group">
+            <div class="o3d-label"><span>01</span> PINTURA DA LATARIA</div>
+            <div class="o3d-swatches">
+              <button type="button" class="o3d-swatch is-active" data-3d-color="#b8bfc7" style="--sw:#b8bfc7" title="Prata Lunar" aria-label="Prata Lunar"></button>
+              <button type="button" class="o3d-swatch" data-3d-color="#9e171f" style="--sw:#9e171f" title="Vermelho Sangue" aria-label="Vermelho Sangue"></button>
+              <button type="button" class="o3d-swatch" data-3d-color="#12151a" style="--sw:#12151a" title="Preto Obsidiana" aria-label="Preto Obsidiana"></button>
+              <button type="button" class="o3d-swatch" data-3d-color="#16284c" style="--sw:#16284c" title="Azul Meia-Noite" aria-label="Azul Meia-Noite"></button>
+              <button type="button" class="o3d-swatch" data-3d-color="#eab018" style="--sw:#eab018" title="Amarelo Spoon" aria-label="Amarelo Spoon"></button>
+              <button type="button" class="o3d-swatch" data-3d-color="#6f7782" style="--sw:#6f7782" title="Grafite Chumbo" aria-label="Grafite Chumbo"></button>
+              <button type="button" class="o3d-swatch" data-3d-color="#0e5238" style="--sw:#0e5238" title="Verde Esmeralda" aria-label="Verde Esmeralda"></button>
+              <button type="button" class="o3d-swatch" data-3d-color="#e8ecf2" style="--sw:#e8ecf2" title="Branco Pérola" aria-label="Branco Pérola"></button>
+            </div>
+            <div class="o3d-btn-row o3d-row-3">
+              <button type="button" class="o3d-opt-btn is-active" data-3d-finish="metallic">METÁLICO</button>
+              <button type="button" class="o3d-opt-btn" data-3d-finish="pearl">PEROLIZADO</button>
+              <button type="button" class="o3d-opt-btn" data-3d-finish="matte">FOSCO</button>
+            </div>
+          </div>
+
+          <div class="o3d-group">
+            <div class="o3d-label"><span>02</span> RODAS ESPORTIVAS 3D</div>
+            <div class="o3d-btn-row o3d-row-2">
+              <button type="button" class="o3d-opt-btn is-active" data-3d-wheel="kit">RODA DO KIT</button>
+              <button type="button" class="o3d-opt-btn" data-3d-wheel="bbs">BBS RS</button>
+              <button type="button" class="o3d-opt-btn" data-3d-wheel="te37_bronze">TE37 BRONZE</button>
+              <button type="button" class="o3d-opt-btn" data-3d-wheel="te37_gunmetal">TE37 GRAFITE</button>
+            </div>
+          </div>
+
+          <div class="o3d-group">
+            <div class="o3d-label"><span>03</span> SUSPENSÃO COILOVER &amp; KIT</div>
+            <div class="o3d-btn-row o3d-row-3">
+              <button type="button" class="o3d-opt-btn" data-3d-drop="0">ORIGINAL</button>
+              <button type="button" class="o3d-opt-btn is-active" data-3d-drop="0.04">STREET -4CM</button>
+              <button type="button" class="o3d-opt-btn" data-3d-drop="0.075">SOCADO -7CM</button>
+            </div>
+            <div class="o3d-btn-row o3d-row-2" style="margin-top:.45rem">
+              <button type="button" class="o3d-opt-btn is-active" data-3d-kit="on">KIT TURBO / FMIC</button>
+              <button type="button" class="o3d-opt-btn" data-3d-kit="off">FRENTE ORIGINAL</button>
+            </div>
+          </div>
+
+          <div class="o3d-group">
+            <div class="o3d-label"><span>04</span> NEON &amp; AMBIENTE</div>
+            <div class="o3d-btn-row o3d-row-5">
+              <button type="button" class="o3d-opt-btn" data-3d-neon="off">OFF</button>
+              <button type="button" class="o3d-opt-btn is-active" data-3d-neon="orange">LARANJA</button>
+              <button type="button" class="o3d-opt-btn" data-3d-neon="blue">AZUL</button>
+              <button type="button" class="o3d-opt-btn" data-3d-neon="green">VERDE</button>
+              <button type="button" class="o3d-opt-btn" data-3d-neon="red">VERM.</button>
+            </div>
+            <div class="o3d-btn-row o3d-row-3" style="margin-top:.45rem">
+              <button type="button" class="o3d-opt-btn is-active" data-3d-env="night">NOITE</button>
+              <button type="button" class="o3d-opt-btn" data-3d-env="dusk">ENTARDECER</button>
+              <button type="button" class="o3d-opt-btn" data-3d-env="studio">ESTÚDIO</button>
+            </div>
+          </div>
+
+          <div class="o3d-panel-cta">
+            <button type="button" class="hero-btn-solid" style="width:100%" data-launch-web>▶ LEVAR PRO RACHA NO NAVEGADOR</button>
+          </div>
+        </aside>
+      </div>
+    </section>
+
     <!-- ==================== BAND 4: BOTTOM CHAMFERED CHROME CONSOLE (JOGUE AGORA + GAMEPLAY VIDEO) ==================== -->
     <section id="jogar" class="section-console container">
       <div class="console-shell">
@@ -480,6 +606,7 @@
         <div class="modal-specs" id="modal-specs-grid"></div>
         <div class="modal-btns">
           <button type="button" class="hero-btn-solid" id="modal-play-btn">▶ CORRER NO NAVEGADOR</button>
+          <button type="button" class="hero-btn-outline" id="modal-3d-btn">OFICINA 3D</button>
           <button type="button" class="hero-btn-outline" id="modal-hero-btn">VER NO HERO</button>
         </div>
       </div>
@@ -497,5 +624,6 @@
   </div>
 
   <script src="site.js" defer></script>
+  <script type="module" src="oficina3d.js"></script>
 </body>
 </html>
